@@ -9,15 +9,15 @@
     "name": "kueue",
     "type": "url",
     "url": "https://github.com/kubernetes-sigs/kueue/releases/download/{version}/manifests.yaml",
-    "version": "v0.20.0",
+    "version": "v0.21.0",
     "license": "Apache-2.0",
     "homepage": "https://kueue.sigs.k8s.io"
   },
   "extraction": {
-    "timestamp": "2026-10-03T01:12:22Z",
+    "timestamp": "2026-12-01T09:06:53Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "147c6951b5f49199c6f8a83ffcd30f16f08bf4f45524f01e736bcf1fb85b40d0"
+    "sha256": "bca3f56e7d310a1c87bf5d0f7c440cbfeb0405022f2eaa11ed41ca3a8e4dc202"
   }
 }
