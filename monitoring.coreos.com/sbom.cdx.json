@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:977e7548-5635-495f-8dc3-3773c4e4e439",
-  "version": 91,
+  "version": 92,
   "metadata": {
-    "timestamp": "2026-11-30T07:02:17Z",
+    "timestamp": "2026-12-01T23:55:13Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
     {
       "type": "library",
       "name": "prometheus-operator",
-      "version": "94.2.2",
+      "version": "94.4.0",
       "licenses": [
         {
           "license": {
