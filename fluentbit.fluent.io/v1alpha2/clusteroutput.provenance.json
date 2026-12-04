@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://fluent.github.io/helm-charts",
     "chart": "fluent-operator",
-    "version": "4.4.0",
+    "version": "4.5.0",
     "license": "Apache-2.0",
     "homepage": "https://github.com/fluent/fluent-operator",
     "include": [
@@ -18,10 +18,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-04T21:07:33Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "51137b35e2252df8931d563ffcac578d08f70ab2b39ff0dedd0d9dcdc70c29be"
+    "sha256": "9c6aeb7406b28fd02929ca867c5976fa1e388dee4f9c335b111884f332224655"
   }
 }
