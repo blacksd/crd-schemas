@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:5a5c21b6-605c-4c43-b603-9c01287db383",
-  "version": 15,
+  "version": 16,
   "metadata": {
-    "timestamp": "2026-11-13T20:14:44Z",
+    "timestamp": "2026-12-04T12:33:11Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
     {
       "type": "library",
       "name": "tailscale-operator",
-      "version": "v1.104.7",
+      "version": "v1.106.4",
       "licenses": [
         {
           "license": {
