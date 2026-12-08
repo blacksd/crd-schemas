@@ -1,0 +1,27 @@
+{
+  "schema": "clickhousebackup.json",
+  "crd": {
+    "group": "clickhouse.altinity.com",
+    "kind": "ClickHouseBackup",
+    "apiVersion": "v1"
+  },
+  "source": {
+    "name": "altinity-clickhouse-operator",
+    "type": "helm",
+    "repo": "https://altinity.github.io/clickhouse-operator",
+    "chart": "altinity-clickhouse-operator",
+    "version": "0.28.0",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/Altinity/clickhouse-operator",
+    "include": [
+      "clickhouse.altinity.com/*"
+    ]
+  },
+  "extraction": {
+    "timestamp": "2026-12-08T05:33:48Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "710b4baf978e44426ad0c081e07beace8d062e15706a53ff517505f80fddac34"
+  }
+}

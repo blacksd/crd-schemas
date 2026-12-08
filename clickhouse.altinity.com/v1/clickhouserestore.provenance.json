@@ -1,0 +1,27 @@
+{
+  "schema": "clickhouserestore.json",
+  "crd": {
+    "group": "clickhouse.altinity.com",
+    "kind": "ClickHouseRestore",
+    "apiVersion": "v1"
+  },
+  "source": {
+    "name": "altinity-clickhouse-operator",
+    "type": "helm",
+    "repo": "https://altinity.github.io/clickhouse-operator",
+    "chart": "altinity-clickhouse-operator",
+    "version": "0.28.0",
+    "license": "Apache-2.0",
+    "homepage": "https://github.com/Altinity/clickhouse-operator",
+    "include": [
+      "clickhouse.altinity.com/*"
+    ]
+  },
+  "extraction": {
+    "timestamp": "2026-12-08T05:33:48Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "e83f3245920e6d6e7ada3b0e8c8de135874f07a88eb93b147e704252b8346a18"
+  }
+}
