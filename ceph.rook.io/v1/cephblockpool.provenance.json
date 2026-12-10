@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "https://charts.rook.io/release",
     "chart": "rook-ceph",
-    "version": "v1.21.2",
+    "version": "v1.21.4",
     "license": "Apache-2.0",
     "homepage": "https://rook.io"
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-10T23:30:48Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "17305dd534ed91bd1f8d4647c18da7bdecc770ab4466a8f57715b47557a0d581"
+    "sha256": "87d5643b1e29e3b702f5cf0e9892cedab462bba2136116f5e632a190dffe5290"
   }
 }

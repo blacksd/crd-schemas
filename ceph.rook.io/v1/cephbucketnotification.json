@@ -64,7 +64,7 @@
               }
             },
             "metadataFilters": {
-              "description": "Filters based on the object's metadata",
+              "description": "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.",
               "type": "array",
               "items": {
                 "description": "NotificationFilterRule represents a single rule in the Notification Filter spec",
@@ -87,7 +87,7 @@
               }
             },
             "tagFilters": {
-              "description": "Filters based on the object's tags",
+              "description": "NOT IMPLEMENTED: This setting has no effect. See https://github.com/rook/rook/issues/18360.",
               "type": "array",
               "items": {
                 "description": "NotificationFilterRule represents a single rule in the Notification Filter spec",
