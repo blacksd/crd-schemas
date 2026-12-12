@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "oci://docker.io/envoyproxy",
     "chart": "gateway-crds-helm",
-    "version": "1.10.0",
+    "version": "1.10.1",
     "license": "Apache-2.0",
     "homepage": "https://gateway.envoyproxy.io",
     "values": {
@@ -21,10 +21,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-12T06:12:41Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "6cbafe9411458e70562ba09c6c0b96ee19dd8ec33716feb559c86e22491b87c6"
+    "sha256": "5c333e06512a9bbf31e2d493ce9e3d7f3eee297688026c1c6502601daa2b5f49"
   }
 }
