@@ -1,0 +1,24 @@
+{
+  "schema": "backupplanassociation.json",
+  "crd": {
+    "group": "backupdr.gcp.m.upbound.io",
+    "kind": "BackupPlanAssociation",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "d1ea2996461a9c2db62f7b7305e0a2bda4a5f41bb3e248f4b10b3041d80c9f43"
+  }
+}

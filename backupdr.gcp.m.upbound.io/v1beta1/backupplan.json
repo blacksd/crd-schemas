@@ -1,0 +1,760 @@
+{
+  "description": "BackupPlan is the Schema for the BackupPlans API. A backup plan defines when and how to back up a resource, including the backup's schedule, retention, and location.",
+  "type": "object",
+  "required": [
+    "spec"
+  ],
+  "properties": {
+    "apiVersion": {
+      "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+      "type": "string"
+    },
+    "kind": {
+      "description": "Kind is a string value representing the REST resource this object represents.\nServers may infer this from the endpoint the client submits requests to.\nCannot be updated.\nIn CamelCase.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "spec": {
+      "description": "BackupPlanSpec defines the desired state of BackupPlan",
+      "type": "object",
+      "required": [
+        "forProvider"
+      ],
+      "properties": {
+        "forProvider": {
+          "type": "object",
+          "required": [
+            "location"
+          ],
+          "properties": {
+            "backupRules": {
+              "description": "The backup rules for this BackupPlan.\nStructure is documented below.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "backupRetentionDays": {
+                    "description": "Configures the duration for which backup data will be kept. The value should be greater than or equal to minimum enforced retention of the backup vault.",
+                    "type": "number"
+                  },
+                  "ruleId": {
+                    "description": "The unique ID of this BackupRule. The rule_id is unique per BackupPlan.",
+                    "type": "string"
+                  },
+                  "standardSchedule": {
+                    "description": "StandardSchedule defines a schedule that runs within the confines of a defined window of days.\nStructure is documented below.",
+                    "type": "object",
+                    "properties": {
+                      "backupWindow": {
+                        "description": "A BackupWindow defines the window of the day during which backup jobs will run. Jobs are queued at the beginning of the window and will be marked as\nNOT_RUN if they do not start by the end of the window.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "endHourOfDay": {
+                            "description": "The hour of the day (1-24) when the window ends, for example, if the value of end hour of the day is 10, that means the backup window end time is 10:00.\nThe end hour of the day should be greater than the start",
+                            "type": "number"
+                          },
+                          "startHourOfDay": {
+                            "description": "The hour of the day (0-23) when the window starts, for example, if the value of the start hour of the day is 6, that means the backup window starts at 6:00.",
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "daysOfMonth": {
+                        "description": "Specifies days of months like 1, 5, or 14 on which jobs will run.",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "daysOfWeek": {
+                        "description": "Specifies days of week like MONDAY or TUESDAY, on which jobs will run. This is required for recurrence_type, WEEKLY and is not applicable otherwise.\nEach value may be one of: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "hourlyFrequency": {
+                        "description": "Specifies frequency for hourly backups. An hourly frequency of 2 means jobs will run every 2 hours from start time till end time defined.\nThis is required for recurrence_type, HOURLY and is not applicable otherwise.",
+                        "type": "number"
+                      },
+                      "months": {
+                        "description": "Specifies values of months\nEach value may be one of: MONTH_UNSPECIFIED, JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "recurrenceType": {
+                        "description": "RecurrenceType enumerates the applicable periodicity for the schedule.\nPossible values are: HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY.",
+                        "type": "string"
+                      },
+                      "timeZone": {
+                        "description": "The time zone to be used when interpreting the schedule.",
+                        "type": "string"
+                      },
+                      "weekDayOfMonth": {
+                        "description": "Specifies a week day of the month like FIRST SUNDAY or LAST MONDAY, on which jobs will run.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "dayOfWeek": {
+                            "description": "Specifies the day of the week.\nPossible values are: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                            "type": "string"
+                          },
+                          "weekOfMonth": {
+                            "description": "WeekOfMonth enumerates possible weeks in the month, e.g. the first, third, or last week of the month.\nPossible values are: WEEK_OF_MONTH_UNSPECIFIED, FIRST, SECOND, THIRD, FOURTH, LAST.",
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "backupVault": {
+              "description": "Backup vault where the backups gets stored using this Backup plan.",
+              "type": "string"
+            },
+            "backupVaultRef": {
+              "description": "Reference to a BackupVault in backupdr to populate backupVault.",
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "description": "Name of the referenced object.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "Namespace of the referenced object",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for referencing.",
+                  "type": "object",
+                  "properties": {
+                    "resolution": {
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "type": "string",
+                      "default": "Required",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ]
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "type": "string",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "backupVaultSelector": {
+              "description": "Selector for a BackupVault in backupdr to populate backupVault.",
+              "type": "object",
+              "properties": {
+                "matchControllerRef": {
+                  "description": "MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected.",
+                  "type": "boolean"
+                },
+                "matchLabels": {
+                  "description": "MatchLabels ensures an object with matching labels is selected.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "namespace": {
+                  "description": "Namespace for the selector",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for selection.",
+                  "type": "object",
+                  "properties": {
+                    "resolution": {
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "type": "string",
+                      "default": "Required",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ]
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "type": "string",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "computeInstanceBackupPlanProperties": {
+              "description": "Defines optional compute instance related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a\ncompute instance backup. When set to true, the system will attempt\nto ensure application-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": {
+              "description": "The description allows for additional details about BackupPlan and its use cases to be provided.",
+              "type": "string"
+            },
+            "diskBackupPlanProperties": {
+              "description": "Defines optional disk related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a disk\nbackup. When set to true, the system will attempt to ensure\napplication-consistent backups. When set to false, the system will\ncreate crash-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "location": {
+              "description": "The location for the backup plan",
+              "type": "string"
+            },
+            "logRetentionDays": {
+              "description": "This is only applicable for CloudSql resource. Days for which logs will be stored. This value should be greater than or equal to minimum enforced log retention duration of the backup vault.",
+              "type": "number"
+            },
+            "maxCustomOnDemandRetentionDays": {
+              "description": "The maximum number of days for which an on-demand backup taken with custom retention can be retained.",
+              "type": "number"
+            },
+            "project": {
+              "description": "The ID of the project in which the resource belongs.\nIf it is not provided, the provider project is used.",
+              "type": "string"
+            },
+            "resourceType": {
+              "description": "The resource type to which the BackupPlan will be applied.\nExamples include, \"compute.googleapis.com/Instance\", \"compute.googleapis.com/Disk\", \"sqladmin.googleapis.com/Instance\", \"alloydb.googleapis.com/Cluster\", \"file.googleapis.com/Instance\" and \"storage.googleapis.com/Bucket\".",
+              "type": "string"
+            }
+          }
+        },
+        "initProvider": {
+          "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
+          "type": "object",
+          "properties": {
+            "backupRules": {
+              "description": "The backup rules for this BackupPlan.\nStructure is documented below.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "backupRetentionDays": {
+                    "description": "Configures the duration for which backup data will be kept. The value should be greater than or equal to minimum enforced retention of the backup vault.",
+                    "type": "number"
+                  },
+                  "ruleId": {
+                    "description": "The unique ID of this BackupRule. The rule_id is unique per BackupPlan.",
+                    "type": "string"
+                  },
+                  "standardSchedule": {
+                    "description": "StandardSchedule defines a schedule that runs within the confines of a defined window of days.\nStructure is documented below.",
+                    "type": "object",
+                    "properties": {
+                      "backupWindow": {
+                        "description": "A BackupWindow defines the window of the day during which backup jobs will run. Jobs are queued at the beginning of the window and will be marked as\nNOT_RUN if they do not start by the end of the window.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "endHourOfDay": {
+                            "description": "The hour of the day (1-24) when the window ends, for example, if the value of end hour of the day is 10, that means the backup window end time is 10:00.\nThe end hour of the day should be greater than the start",
+                            "type": "number"
+                          },
+                          "startHourOfDay": {
+                            "description": "The hour of the day (0-23) when the window starts, for example, if the value of the start hour of the day is 6, that means the backup window starts at 6:00.",
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "daysOfMonth": {
+                        "description": "Specifies days of months like 1, 5, or 14 on which jobs will run.",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "daysOfWeek": {
+                        "description": "Specifies days of week like MONDAY or TUESDAY, on which jobs will run. This is required for recurrence_type, WEEKLY and is not applicable otherwise.\nEach value may be one of: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "hourlyFrequency": {
+                        "description": "Specifies frequency for hourly backups. An hourly frequency of 2 means jobs will run every 2 hours from start time till end time defined.\nThis is required for recurrence_type, HOURLY and is not applicable otherwise.",
+                        "type": "number"
+                      },
+                      "months": {
+                        "description": "Specifies values of months\nEach value may be one of: MONTH_UNSPECIFIED, JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "recurrenceType": {
+                        "description": "RecurrenceType enumerates the applicable periodicity for the schedule.\nPossible values are: HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY.",
+                        "type": "string"
+                      },
+                      "timeZone": {
+                        "description": "The time zone to be used when interpreting the schedule.",
+                        "type": "string"
+                      },
+                      "weekDayOfMonth": {
+                        "description": "Specifies a week day of the month like FIRST SUNDAY or LAST MONDAY, on which jobs will run.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "dayOfWeek": {
+                            "description": "Specifies the day of the week.\nPossible values are: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                            "type": "string"
+                          },
+                          "weekOfMonth": {
+                            "description": "WeekOfMonth enumerates possible weeks in the month, e.g. the first, third, or last week of the month.\nPossible values are: WEEK_OF_MONTH_UNSPECIFIED, FIRST, SECOND, THIRD, FOURTH, LAST.",
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "backupVault": {
+              "description": "Backup vault where the backups gets stored using this Backup plan.",
+              "type": "string"
+            },
+            "backupVaultRef": {
+              "description": "Reference to a BackupVault in backupdr to populate backupVault.",
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "description": "Name of the referenced object.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "Namespace of the referenced object",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for referencing.",
+                  "type": "object",
+                  "properties": {
+                    "resolution": {
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "type": "string",
+                      "default": "Required",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ]
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "type": "string",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "backupVaultSelector": {
+              "description": "Selector for a BackupVault in backupdr to populate backupVault.",
+              "type": "object",
+              "properties": {
+                "matchControllerRef": {
+                  "description": "MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected.",
+                  "type": "boolean"
+                },
+                "matchLabels": {
+                  "description": "MatchLabels ensures an object with matching labels is selected.",
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "namespace": {
+                  "description": "Namespace for the selector",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for selection.",
+                  "type": "object",
+                  "properties": {
+                    "resolution": {
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "type": "string",
+                      "default": "Required",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ]
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "type": "string",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "computeInstanceBackupPlanProperties": {
+              "description": "Defines optional compute instance related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a\ncompute instance backup. When set to true, the system will attempt\nto ensure application-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": {
+              "description": "The description allows for additional details about BackupPlan and its use cases to be provided.",
+              "type": "string"
+            },
+            "diskBackupPlanProperties": {
+              "description": "Defines optional disk related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a disk\nbackup. When set to true, the system will attempt to ensure\napplication-consistent backups. When set to false, the system will\ncreate crash-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "logRetentionDays": {
+              "description": "This is only applicable for CloudSql resource. Days for which logs will be stored. This value should be greater than or equal to minimum enforced log retention duration of the backup vault.",
+              "type": "number"
+            },
+            "maxCustomOnDemandRetentionDays": {
+              "description": "The maximum number of days for which an on-demand backup taken with custom retention can be retained.",
+              "type": "number"
+            },
+            "project": {
+              "description": "The ID of the project in which the resource belongs.\nIf it is not provided, the provider project is used.",
+              "type": "string"
+            },
+            "resourceType": {
+              "description": "The resource type to which the BackupPlan will be applied.\nExamples include, \"compute.googleapis.com/Instance\", \"compute.googleapis.com/Disk\", \"sqladmin.googleapis.com/Instance\", \"alloydb.googleapis.com/Cluster\", \"file.googleapis.com/Instance\" and \"storage.googleapis.com/Bucket\".",
+              "type": "string"
+            }
+          }
+        },
+        "managementPolicies": {
+          "description": "THIS IS A BETA FIELD. It is on by default but can be opted out\nthrough a Crossplane feature flag.\nManagementPolicies specify the array of actions Crossplane is allowed to\ntake on the managed and external resources.\nSee the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223\nand this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md",
+          "type": "array",
+          "default": [
+            "*"
+          ],
+          "items": {
+            "description": "A ManagementAction represents an action that the Crossplane controllers\ncan take on an external resource.",
+            "type": "string",
+            "enum": [
+              "Observe",
+              "Create",
+              "Update",
+              "Delete",
+              "LateInitialize",
+              "*"
+            ]
+          }
+        },
+        "providerConfigRef": {
+          "description": "ProviderConfigReference specifies how the provider that will be used to\ncreate, observe, update, and delete this managed resource should be\nconfigured.",
+          "type": "object",
+          "default": {
+            "kind": "ClusterProviderConfig",
+            "name": "default"
+          },
+          "required": [
+            "kind",
+            "name"
+          ],
+          "properties": {
+            "kind": {
+              "description": "Kind of the referenced object.",
+              "type": "string"
+            },
+            "name": {
+              "description": "Name of the referenced object.",
+              "type": "string"
+            }
+          }
+        },
+        "writeConnectionSecretToRef": {
+          "description": "WriteConnectionSecretToReference specifies the namespace and name of a\nSecret to which any connection details for this managed resource should\nbe written. Connection details frequently include the endpoint, username,\nand password required to connect to the managed resource.",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "description": "Name of the secret.",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "x-kubernetes-validations": [
+        {
+          "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.resourceType) || (has(self.initProvider) \u0026\u0026 has(self.initProvider.resourceType))",
+          "message": "spec.forProvider.resourceType is a required parameter"
+        }
+      ]
+    },
+    "status": {
+      "description": "BackupPlanStatus defines the observed state of BackupPlan.",
+      "type": "object",
+      "properties": {
+        "atProvider": {
+          "type": "object",
+          "properties": {
+            "backupRules": {
+              "description": "The backup rules for this BackupPlan.\nStructure is documented below.",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "backupRetentionDays": {
+                    "description": "Configures the duration for which backup data will be kept. The value should be greater than or equal to minimum enforced retention of the backup vault.",
+                    "type": "number"
+                  },
+                  "ruleId": {
+                    "description": "The unique ID of this BackupRule. The rule_id is unique per BackupPlan.",
+                    "type": "string"
+                  },
+                  "standardSchedule": {
+                    "description": "StandardSchedule defines a schedule that runs within the confines of a defined window of days.\nStructure is documented below.",
+                    "type": "object",
+                    "properties": {
+                      "backupWindow": {
+                        "description": "A BackupWindow defines the window of the day during which backup jobs will run. Jobs are queued at the beginning of the window and will be marked as\nNOT_RUN if they do not start by the end of the window.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "endHourOfDay": {
+                            "description": "The hour of the day (1-24) when the window ends, for example, if the value of end hour of the day is 10, that means the backup window end time is 10:00.\nThe end hour of the day should be greater than the start",
+                            "type": "number"
+                          },
+                          "startHourOfDay": {
+                            "description": "The hour of the day (0-23) when the window starts, for example, if the value of the start hour of the day is 6, that means the backup window starts at 6:00.",
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "daysOfMonth": {
+                        "description": "Specifies days of months like 1, 5, or 14 on which jobs will run.",
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "daysOfWeek": {
+                        "description": "Specifies days of week like MONDAY or TUESDAY, on which jobs will run. This is required for recurrence_type, WEEKLY and is not applicable otherwise.\nEach value may be one of: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "hourlyFrequency": {
+                        "description": "Specifies frequency for hourly backups. An hourly frequency of 2 means jobs will run every 2 hours from start time till end time defined.\nThis is required for recurrence_type, HOURLY and is not applicable otherwise.",
+                        "type": "number"
+                      },
+                      "months": {
+                        "description": "Specifies values of months\nEach value may be one of: MONTH_UNSPECIFIED, JANUARY, FEBRUARY, MARCH, APRIL, MAY, JUNE, JULY, AUGUST, SEPTEMBER, OCTOBER, NOVEMBER, DECEMBER.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "recurrenceType": {
+                        "description": "RecurrenceType enumerates the applicable periodicity for the schedule.\nPossible values are: HOURLY, DAILY, WEEKLY, MONTHLY, YEARLY.",
+                        "type": "string"
+                      },
+                      "timeZone": {
+                        "description": "The time zone to be used when interpreting the schedule.",
+                        "type": "string"
+                      },
+                      "weekDayOfMonth": {
+                        "description": "Specifies a week day of the month like FIRST SUNDAY or LAST MONDAY, on which jobs will run.\nStructure is documented below.",
+                        "type": "object",
+                        "properties": {
+                          "dayOfWeek": {
+                            "description": "Specifies the day of the week.\nPossible values are: DAY_OF_WEEK_UNSPECIFIED, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.",
+                            "type": "string"
+                          },
+                          "weekOfMonth": {
+                            "description": "WeekOfMonth enumerates possible weeks in the month, e.g. the first, third, or last week of the month.\nPossible values are: WEEK_OF_MONTH_UNSPECIFIED, FIRST, SECOND, THIRD, FOURTH, LAST.",
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "backupVault": {
+              "description": "Backup vault where the backups gets stored using this Backup plan.",
+              "type": "string"
+            },
+            "backupVaultServiceAccount": {
+              "description": "The Google Cloud Platform Service Account to be used by the BackupVault for taking backups.",
+              "type": "string"
+            },
+            "computeInstanceBackupPlanProperties": {
+              "description": "Defines optional compute instance related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a\ncompute instance backup. When set to true, the system will attempt\nto ensure application-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "createTime": {
+              "description": "When the BackupPlan was created.",
+              "type": "string"
+            },
+            "deletionPolicy": {
+              "description": "Defaults to DELETE.\nWhen set to \"DELETE\", deleting the resource is allowed.",
+              "type": "string"
+            },
+            "description": {
+              "description": "The description allows for additional details about BackupPlan and its use cases to be provided.",
+              "type": "string"
+            },
+            "diskBackupPlanProperties": {
+              "description": "Defines optional disk related properties for backups generated by this plan.\nStructure is documented below.",
+              "type": "object",
+              "properties": {
+                "guestFlush": {
+                  "description": "Indicates whether to perform a guest flush operation before taking a disk\nbackup. When set to true, the system will attempt to ensure\napplication-consistent backups. When set to false, the system will\ncreate crash-consistent backups.",
+                  "type": "boolean"
+                }
+              }
+            },
+            "id": {
+              "description": "an identifier for the resource with format projects/{{project}}/locations/{{location}}/backupPlans/{{backup_plan_id}}",
+              "type": "string"
+            },
+            "location": {
+              "description": "The location for the backup plan",
+              "type": "string"
+            },
+            "logRetentionDays": {
+              "description": "This is only applicable for CloudSql resource. Days for which logs will be stored. This value should be greater than or equal to minimum enforced log retention duration of the backup vault.",
+              "type": "number"
+            },
+            "maxCustomOnDemandRetentionDays": {
+              "description": "The maximum number of days for which an on-demand backup taken with custom retention can be retained.",
+              "type": "number"
+            },
+            "name": {
+              "description": "The name of backup plan resource created",
+              "type": "string"
+            },
+            "project": {
+              "description": "The ID of the project in which the resource belongs.\nIf it is not provided, the provider project is used.",
+              "type": "string"
+            },
+            "resourceType": {
+              "description": "The resource type to which the BackupPlan will be applied.\nExamples include, \"compute.googleapis.com/Instance\", \"compute.googleapis.com/Disk\", \"sqladmin.googleapis.com/Instance\", \"alloydb.googleapis.com/Cluster\", \"file.googleapis.com/Instance\" and \"storage.googleapis.com/Bucket\".",
+              "type": "string"
+            },
+            "supportedResourceTypes": {
+              "description": "The list of all resource types to which the BackupPlan can be applied.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "updateTime": {
+              "description": "When the BackupPlan was last updated.",
+              "type": "string"
+            }
+          }
+        },
+        "conditions": {
+          "description": "Conditions of the resource.",
+          "type": "array",
+          "items": {
+            "description": "A Condition that may apply to a resource.",
+            "type": "object",
+            "required": [
+              "lastTransitionTime",
+              "reason",
+              "status",
+              "type"
+            ],
+            "properties": {
+              "lastTransitionTime": {
+                "description": "LastTransitionTime is the last time this condition transitioned from one\nstatus to another.",
+                "type": "string",
+                "format": "date-time"
+              },
+              "message": {
+                "description": "A Message containing details about this condition's last transition from\none status to another, if any.",
+                "type": "string"
+              },
+              "observedGeneration": {
+                "description": "ObservedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date\nwith respect to the current state of the instance.",
+                "type": "integer",
+                "format": "int64"
+              },
+              "reason": {
+                "description": "A Reason for this condition's last transition from one status to another.",
+                "type": "string"
+              },
+              "status": {
+                "description": "Status of this condition; is it currently True, False, or Unknown?",
+                "type": "string"
+              },
+              "type": {
+                "description": "Type of this condition. At most one of each condition type may apply to\na resource at any point in time.",
+                "type": "string"
+              }
+            }
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
+        },
+        "observedGeneration": {
+          "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    }
+  }
+}

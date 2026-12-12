@@ -1,0 +1,24 @@
+{
+  "schema": "lbtrafficextension.json",
+  "crd": {
+    "group": "networkservices.gcp.m.upbound.io",
+    "kind": "LBTrafficExtension",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "ba41027568d786f80de3f452d400a30a034556822ab3135c58337c238a39d87e"
+  }
+}

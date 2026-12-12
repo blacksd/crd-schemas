@@ -1,0 +1,24 @@
+{
+  "schema": "backupvault.json",
+  "crd": {
+    "group": "backupdr.gcp.m.upbound.io",
+    "kind": "BackupVault",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "82bb2caa5290ddeb5faac0559fe96fffaf40c0d37c25d2ae29b990dc1490d7d7"
+  }
+}

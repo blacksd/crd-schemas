@@ -1,0 +1,24 @@
+{
+  "schema": "connectcluster.json",
+  "crd": {
+    "group": "managedkafka.gcp.upbound.io",
+    "kind": "ConnectCluster",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "5d14751e945a8e8f6f4e919715c18442e7095ac446d5df355c2ea8548bd1128b"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "wasmplugin.json",
+  "crd": {
+    "group": "networkservices.gcp.upbound.io",
+    "kind": "WasmPlugin",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "9647806b787b61548d960420e8c742e717fac1c2f5033a223b4d45f2a19e1d0a"
+  }
+}

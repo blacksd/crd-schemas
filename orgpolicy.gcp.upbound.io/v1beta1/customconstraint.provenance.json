@@ -1,0 +1,24 @@
+{
+  "schema": "customconstraint.json",
+  "crd": {
+    "group": "orgpolicy.gcp.upbound.io",
+    "kind": "CustomConstraint",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "1c2dfe720470b1013f0772a16a8999a26f9a3ec043b29949b7e250b354cd773b"
+  }
+}

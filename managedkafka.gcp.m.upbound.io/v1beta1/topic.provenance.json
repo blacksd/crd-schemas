@@ -1,0 +1,24 @@
+{
+  "schema": "topic.json",
+  "crd": {
+    "group": "managedkafka.gcp.m.upbound.io",
+    "kind": "Topic",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "cb67dc72de82c42145bfb151d69cdaefb66649de6dfd4e65878f041134a2cef0"
+  }
+}

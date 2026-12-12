@@ -1,0 +1,24 @@
+{
+  "schema": "regionalendpoint.json",
+  "crd": {
+    "group": "networkconnectivity.gcp.upbound.io",
+    "kind": "RegionalEndpoint",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "e1dd2fe0984ee01c4a466679f0e9e7cbe404b8bcd7243a184c4d2f4d33fe435e"
+  }
+}

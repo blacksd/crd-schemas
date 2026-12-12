@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:90b4f619-ab46-4c19-8f0e-2f1d05c0d161",
-  "version": 1,
+  "version": 2,
   "metadata": {
-    "timestamp": "2026-10-11T08:36:12Z",
+    "timestamp": "2026-12-12T15:13:57Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
     {
       "type": "library",
       "name": "provider-upjet-gcp",
-      "version": "v3.1.0",
+      "version": "v3.2.0",
       "licenses": [
         {
           "license": {

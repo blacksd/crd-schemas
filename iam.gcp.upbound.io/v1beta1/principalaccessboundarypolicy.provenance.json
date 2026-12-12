@@ -1,0 +1,24 @@
+{
+  "schema": "principalaccessboundarypolicy.json",
+  "crd": {
+    "group": "iam.gcp.upbound.io",
+    "kind": "PrincipalAccessBoundaryPolicy",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "63277dba9ccad818211f1ebbce9ddb8912d84ff9941589603e0bdaeb974cebd9"
+  }
+}

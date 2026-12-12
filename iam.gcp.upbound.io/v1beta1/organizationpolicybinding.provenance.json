@@ -1,0 +1,24 @@
+{
+  "schema": "organizationpolicybinding.json",
+  "crd": {
+    "group": "iam.gcp.upbound.io",
+    "kind": "OrganizationPolicyBinding",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "9425bbae202e20b8099b3d3f99912ac09b2cf9b00a3447d5171c570eda26a3f5"
+  }
+}

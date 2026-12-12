@@ -1,0 +1,24 @@
+{
+  "schema": "index.json",
+  "crd": {
+    "group": "vectorsearch.gcp.upbound.io",
+    "kind": "Index",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-gcp",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-gcp",
+    "path": "package/crds",
+    "version": "v3.2.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-gcp"
+  },
+  "extraction": {
+    "timestamp": "2026-12-12T15:13:57Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "1bf575c2d69f6baadbe7b1af88d5a2bd471a3df85def65d8f8f35e678768d2e0"
+  }
+}
