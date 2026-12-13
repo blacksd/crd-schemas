@@ -117,7 +117,7 @@
           "x-kubernetes-map-type": "atomic"
         },
         "nodeDeletionTimeout": {
-          "description": "nodeDeletionTimeout defines how long the controller will attempt to delete the Node that the Machine\nhosts after the Machine is marked for deletion. A duration of 0 will retry deletion indefinitely.\nDefaults to 10 seconds.",
+          "description": "nodeDeletionTimeout defines how long the controller will attempt to delete the Node that the Machine\nhosts, measured from when the deletion of the Node started. A duration of 0 will retry deletion indefinitely.\nDefaults to 10 seconds.",
           "type": "string"
         },
         "nodeDrainTimeout": {
@@ -323,6 +323,11 @@
           "description": "deletion contains information relating to removal of the Machine.\nOnly present when the Machine has a deletionTimestamp and drain or wait for volume detach started.",
           "type": "object",
           "properties": {
+            "nodeDeletionStartTime": {
+              "description": "nodeDeletionStartTime is the time when the deletion of the Node started and is used to determine\nif the NodeDeletionTimeout is exceeded.\nOnly present when the Machine has a deletionTimestamp and deleting the Node had been started.",
+              "type": "string",
+              "format": "date-time"
+            },
             "nodeDrainStartTime": {
               "description": "nodeDrainStartTime is the time when the drain of the node started and is used to determine\nif the NodeDrainTimeout is exceeded.\nOnly present when the Machine has a deletionTimestamp and draining the node had been started.",
               "type": "string",
@@ -415,6 +420,10 @@
             "osImage": {
               "description": "OS Image reported by the node from /etc/os-release (e.g. Debian GNU/Linux 7 (wheezy)).",
               "type": "string"
+            },
+            "runningInUserNamespace": {
+              "description": "Whether the node is running in a user namespace.",
+              "type": "boolean"
             },
             "swap": {
               "description": "Swap Info reported by the node.",
@@ -552,6 +561,12 @@
               "x-kubernetes-list-type": "map"
             }
           }
+        },
+        "version": {
+          "description": "version is the Kubernetes version of the Machine.\nIt is identical to the Node's status.nodeInfo.kubeletVersion field.",
+          "type": "string",
+          "maxLength": 256,
+          "minLength": 1
         }
       }
     }

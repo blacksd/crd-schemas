@@ -9,15 +9,15 @@
     "name": "cluster-api",
     "type": "url",
     "url": "https://github.com/kubernetes-sigs/cluster-api/releases/download/{version}/core-components.yaml",
-    "version": "v1.14.0",
+    "version": "v1.15.0",
     "license": "Apache-2.0",
     "homepage": "https://cluster-api.sigs.k8s.io"
   },
   "extraction": {
-    "timestamp": "2026-08-13T22:15:37Z",
+    "timestamp": "2026-12-13T14:55:17Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "4c39c49ff51798d3091ba0955fa527873c1e5720bdcd01f9cc2ece2aeac1e4bf"
+    "sha256": "2784b9a2832a4533bdab825c96900b9f1e931b9a3fa164f8471af5ecbe4ee185"
   }
 }
