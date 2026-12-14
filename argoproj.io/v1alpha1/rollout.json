@@ -6394,6 +6394,30 @@
           "type": "integer",
           "format": "int32"
         },
+        "duration": {
+          "type": "object",
+          "properties": {
+            "completionStatus": {
+              "type": "string"
+            },
+            "finishedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "manualPauseStartedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "rolloutStartedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "totalManualPauseDurationSeconds": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        },
         "message": {
           "type": "string"
         },

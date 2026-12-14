@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://argoproj.github.io/argo-helm",
     "chart": "argo-rollouts",
-    "version": "2.40.8",
+    "version": "2.44.1",
     "license": "Apache-2.0",
     "homepage": "https://argoproj.github.io/rollouts",
     "include": [
@@ -22,10 +22,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-03-21T10:05:27Z",
+    "timestamp": "2026-12-14T17:57:09Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "acbebb4206e4597049a1029f56f40a48661f89e85ee7dab2a2de212dc30d326f"
+    "sha256": "ef3554eeecbe114fbd727912fdb4900fc123e62a327c60206e49541145debfec"
   }
 }

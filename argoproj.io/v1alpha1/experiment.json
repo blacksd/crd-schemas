@@ -68,6 +68,9 @@
                             },
                             "name": {
                               "type": "string"
+                            },
+                            "sharedSecret": {
+                              "type": "boolean"
                             }
                           }
                         }

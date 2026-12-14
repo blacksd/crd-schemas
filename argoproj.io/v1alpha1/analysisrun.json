@@ -59,6 +59,9 @@
                       },
                       "name": {
                         "type": "string"
+                      },
+                      "sharedSecret": {
+                        "type": "boolean"
                       }
                     }
                   }
@@ -5162,6 +5165,9 @@
                       "query"
                     ],
                     "properties": {
+                      "accountId": {
+                        "type": "string"
+                      },
                       "profile": {
                         "type": "string"
                       },
@@ -5187,6 +5193,28 @@
                       "authentication": {
                         "type": "object",
                         "properties": {
+                          "basicAuth": {
+                            "type": "object",
+                            "properties": {
+                              "password": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "google": {
+                            "type": "object",
+                            "properties": {
+                              "scopes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
                           "oauth2": {
                             "type": "object",
                             "properties": {
@@ -5301,6 +5329,28 @@
                       "authentication": {
                         "type": "object",
                         "properties": {
+                          "basicAuth": {
+                            "type": "object",
+                            "properties": {
+                              "password": {
+                                "type": "string"
+                              },
+                              "username": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "google": {
+                            "type": "object",
+                            "properties": {
+                              "scopes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          },
                           "oauth2": {
                             "type": "object",
                             "properties": {
