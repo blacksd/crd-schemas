@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "https://charts.chaos-mesh.org",
     "chart": "chaos-mesh",
-    "version": "2.8.1",
+    "version": "2.8.10",
     "license": "Apache-2.0",
     "homepage": "https://chaos-mesh.org"
   },
   "extraction": {
-    "timestamp": "2026-03-05T16:55:29Z",
-    "toolVersion": "crd-schemas v0.1.0"
+    "timestamp": "2026-12-17T21:05:22Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "83db593a21e9a83b10d7fd84ed0f39426fb465277e190118211f69242c82009d"
+    "sha256": "5aefd486b5e2fd8d9face24d940cbe0518c2002d8b6ba4929d94340aafefe327"
   }
 }
