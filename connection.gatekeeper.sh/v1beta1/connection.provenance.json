@@ -1,0 +1,27 @@
+{
+  "schema": "connection.json",
+  "crd": {
+    "group": "connection.gatekeeper.sh",
+    "kind": "Connection",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "gatekeeper",
+    "type": "helm",
+    "repo": "https://open-policy-agent.github.io/gatekeeper/charts",
+    "chart": "gatekeeper",
+    "version": "3.24.0",
+    "license": "Apache-2.0",
+    "homepage": "https://open-policy-agent.github.io/gatekeeper",
+    "include": [
+      "connection.gatekeeper.sh/*"
+    ]
+  },
+  "extraction": {
+    "timestamp": "2026-12-18T23:20:07Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "edac2ac0a80b3966e08c374395477a52309697a7e9ba4535b7f9f2b9d3523b49"
+  }
+}

@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://open-policy-agent.github.io/gatekeeper/charts",
     "chart": "gatekeeper",
-    "version": "3.23.0",
+    "version": "3.24.0",
     "license": "Apache-2.0",
     "homepage": "https://open-policy-agent.github.io/gatekeeper",
     "include": [
@@ -18,10 +18,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-07-09T05:07:05Z",
+    "timestamp": "2026-12-18T23:20:07Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "0c3a006b25c46b529b000fb5d2ac4714ce9aec33c90bf3c9f2d08162e5c99b70"
+    "sha256": "911555f3aa6376d9d1050fd59b6a11ce32df0807734a98497a51f6e362f1d8fb"
   }
 }
