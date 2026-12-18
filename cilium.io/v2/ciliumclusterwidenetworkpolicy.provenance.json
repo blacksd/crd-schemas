@@ -10,15 +10,15 @@
     "type": "git+github",
     "repo": "https://github.com/cilium/cilium",
     "path": "pkg/k8s/apis/cilium.io/client/crds",
-    "version": "v1.20.0",
+    "version": "v1.20.6",
     "license": "Apache-2.0",
     "homepage": "https://cilium.io"
   },
   "extraction": {
-    "timestamp": "2026-07-30T11:07:14Z",
+    "timestamp": "2026-12-18T11:05:29Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "c2bef0a31fb8d2c6177ae59684bf000907dff914596f37b67e33f41c8801774d"
+    "sha256": "b5617375a0bfe7c1dc9ae0d6edb3237adad593147c82e62e95f7deac765426c1"
   }
 }
