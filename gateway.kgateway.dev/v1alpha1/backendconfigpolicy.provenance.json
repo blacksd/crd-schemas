@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "oci://cr.kgateway.dev/kgateway-dev/charts",
     "chart": "kgateway-crds",
-    "version": "v2.5.2",
+    "version": "v2.5.3",
     "license": "Apache-2.0",
     "homepage": "https://github.com/kgateway-dev/kgateway"
   },
   "extraction": {
-    "timestamp": "2026-11-14T04:03:37Z",
+    "timestamp": "2026-12-18T04:18:44Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "32ae2cbbf015aebb7bfbdde1a0a9f50d8be599113914d124a8e5337949f06e59"
+    "sha256": "d05202fb3b1279836ebde32234d3f5a01de0606d3646a534e852bc67a9572977"
   }
 }
