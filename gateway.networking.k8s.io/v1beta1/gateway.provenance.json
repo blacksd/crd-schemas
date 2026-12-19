@@ -9,15 +9,15 @@
     "name": "gateway-api",
     "type": "url",
     "url": "https://github.com/kubernetes-sigs/gateway-api/releases/download/{version}/experimental-install.yaml",
-    "version": "v1.7.0",
+    "version": "v1.7.1",
     "license": "Apache-2.0",
     "homepage": "https://gateway-api.sigs.k8s.io"
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-19T03:37:40Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "d3f213fd450b065a1304522dc69e6ca7ec2741e2f5bb380e8eb74f8d84b34e1c"
+    "sha256": "148d2e6304586420f743c5d5659756c1b252666ada700b4b9ab6189371c39b23"
   }
 }
