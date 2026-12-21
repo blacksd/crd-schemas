@@ -125,7 +125,7 @@
                         "type": "string"
                       },
                       "operator": {
-                        "description": "Operator represents a key's relationship to the value.\nValid operators are Exists and Equal. Defaults to Equal.\nExists is equivalent to wildcard for value, so that a pod can\ntolerate all taints of a particular category.",
+                        "description": "Operator represents a key's relationship to the value.\nValid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.\nExists is equivalent to wildcard for value, so that a pod can\ntolerate all taints of a particular category.\nLt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).",
                         "type": "string"
                       },
                       "tolerationSeconds": {
@@ -352,8 +352,16 @@
                   "name"
                 ],
                 "properties": {
+                  "bindMountOptions": {
+                    "description": "bindMountOptions is the list of additional bind mount options to apply when\nmounting this volume into the container. Allowed values are noexec,\nnodev, and nosuid. These are Linux mount options and have no effect on\nWindows nodes.\nThis field is not supported with image volumes.\nThis is an alpha field and requires enabling the VolumeBindMountOptions feature gate.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "x-kubernetes-list-type": "set"
+                  },
                   "mountPath": {
-                    "description": "Path within the container at which the volume should be mounted.  Must\nnot contain ':'.",
+                    "description": "Path within the container at which the volume should be mounted.",
                     "type": "string"
                   },
                   "mountPropagation": {
@@ -564,6 +572,11 @@
                         "type": "integer",
                         "format": "int32"
                       },
+                      "defaultUser": {
+                        "description": "defaultUser is Optional: The owner UID of the created files by default.\nThe defaultUser field is only used as a fallback when the item-level user field is unset.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
                       "items": {
                         "description": "items if unspecified, each key-value pair in the Data field of the referenced\nConfigMap will be projected into the volume as a file whose name is the\nkey and content is the value. If specified, the listed keys will be\nprojected into the specified paths, and unlisted keys will not be\npresent. If a key is specified which is not present in the ConfigMap,\nthe volume setup will error unless it is marked optional. Paths must be\nrelative and may not contain the '..' path or start with '..'.",
                         "type": "array",
@@ -587,6 +600,11 @@
                             "path": {
                               "description": "path is the relative path of the file to map the key to.\nMay not be an absolute path.\nMay not contain the path element '..'.\nMay not start with the string '..'.",
                               "type": "string"
+                            },
+                            "user": {
+                              "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                              "type": "integer",
+                              "format": "int64"
                             }
                           }
                         },
@@ -652,6 +670,11 @@
                         "description": "Optional: mode bits to use on created files by default. Must be a\nOptional: mode bits used to set permissions on created files by default.\nMust be an octal value between 0000 and 0777 or a decimal value between 0 and 511.\nYAML accepts both octal and decimal values, JSON requires decimal values for mode bits.\nDefaults to 0644.\nDirectories within the path are not affected by this setting.\nThis might be in conflict with other options that affect the file\nmode, like fsGroup, and the result can be other mode bits set.",
                         "type": "integer",
                         "format": "int32"
+                      },
+                      "defaultUser": {
+                        "description": "defaultUser is Optional: The owner UID of the created files by default.\nThe defaultUser field is only used as a fallback when the item-level user field is unset.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                        "type": "integer",
+                        "format": "int64"
                       },
                       "items": {
                         "description": "Items is a list of downward API volume file",
@@ -720,6 +743,11 @@
                                 }
                               },
                               "x-kubernetes-map-type": "atomic"
+                            },
+                            "user": {
+                              "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                              "type": "integer",
+                              "format": "int64"
                             }
                           }
                         },
@@ -734,6 +762,11 @@
                       "medium": {
                         "description": "medium represents what type of storage medium should back this directory.\nThe default is \"\" which means to use the node's default medium.\nMust be an empty string (default) or Memory.\nMore info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir",
                         "type": "string"
+                      },
+                      "mode": {
+                        "description": "mode specifies the permission bits for the emptyDir directory, in numeric\nnotation (e.g., 0755, 01777). Must be a value between 0000 and 01777.\nIf not specified, defaults to 0777.\nThis might be in conflict with other options that affect the file\nmode, like fsGroup. If fsGroup is specified, the fsGroup permissions\nwill override the mode specified here.\nThis field has no effect on Windows.\nThis field is alpha and requires EmptyDirVolumeMode featuregate to be enabled.",
+                        "type": "integer",
+                        "format": "int32"
                       },
                       "sizeLimit": {
                         "description": "sizeLimit is the total amount of local storage required for this EmptyDir volume.\nThe size limit is also applicable for memory medium.\nThe maximum usage on memory medium EmptyDir would be the minimum value between\nthe SizeLimit specified here and the sum of memory limits of all containers in a pod.\nThe default is nil which means that the limit is undefined.\nMore info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir",
@@ -778,7 +811,7 @@
                                 "x-kubernetes-list-type": "atomic"
                               },
                               "dataSource": {
-                                "description": "dataSource field can be used to specify either:\n* An existing VolumeSnapshot object (snapshot.storage.k8s.io/VolumeSnapshot)\n* An existing PVC (PersistentVolumeClaim)\nIf the provisioner or an external controller can support the specified data source,\nit will create a new volume based on the contents of the specified data source.\nWhen the AnyVolumeDataSource feature gate is enabled, dataSource contents will be copied to dataSourceRef,\nand dataSourceRef contents will be copied to dataSource when dataSourceRef.namespace is not specified.\nIf the namespace is specified, then dataSourceRef will not be copied to dataSource.",
+                                "description": "dataSource field can be used to specify either:\n* An existing VolumeSnapshot object (snapshot.storage.k8s.io/VolumeSnapshot)\n* An existing PVC (PersistentVolumeClaim)\nIf the provisioner or an external controller can support the specified data source,\nit will create a new volume based on the contents of the specified data source.\ndataSource contents will be copied to dataSourceRef, and dataSourceRef contents will be\ncopied to dataSource when dataSourceRef.namespace is not specified.\nIf the namespace is specified, then dataSourceRef will not be copied to dataSource.",
                                 "type": "object",
                                 "required": [
                                   "kind",
@@ -801,7 +834,7 @@
                                 "x-kubernetes-map-type": "atomic"
                               },
                               "dataSourceRef": {
-                                "description": "dataSourceRef specifies the object from which to populate the volume with data, if a non-empty\nvolume is desired. This may be any object from a non-empty API group (non\ncore object) or a PersistentVolumeClaim object.\nWhen this field is specified, volume binding will only succeed if the type of\nthe specified object matches some installed volume populator or dynamic\nprovisioner.\nThis field will replace the functionality of the dataSource field and as such\nif both fields are non-empty, they must have the same value. For backwards\ncompatibility, when namespace isn't specified in dataSourceRef,\nboth fields (dataSource and dataSourceRef) will be set to the same\nvalue automatically if one of them is empty and the other is non-empty.\nWhen namespace is specified in dataSourceRef,\ndataSource isn't set to the same value and must be empty.\nThere are three important differences between dataSource and dataSourceRef:\n* While dataSource only allows two specific types of objects, dataSourceRef\n  allows any non-core object, as well as PersistentVolumeClaim objects.\n* While dataSource ignores disallowed values (dropping them), dataSourceRef\n  preserves all values, and generates an error if a disallowed value is\n  specified.\n* While dataSource only allows local objects, dataSourceRef allows objects\n  in any namespaces.\n(Beta) Using this field requires the AnyVolumeDataSource feature gate to be enabled.\n(Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled.",
+                                "description": "dataSourceRef specifies the object from which to populate the volume with data, if a non-empty\nvolume is desired. This may be any object from a non-empty API group (non\ncore object) or a PersistentVolumeClaim object.\nWhen this field is specified, volume binding will only succeed if the type of\nthe specified object matches some installed volume populator or dynamic\nprovisioner.\nThis field will replace the functionality of the dataSource field and as such\nif both fields are non-empty, they must have the same value. For backwards\ncompatibility, when namespace isn't specified in dataSourceRef,\nboth fields (dataSource and dataSourceRef) will be set to the same\nvalue automatically if one of them is empty and the other is non-empty.\nWhen namespace is specified in dataSourceRef,\ndataSource isn't set to the same value and must be empty.\nThere are three important differences between dataSource and dataSourceRef:\n* While dataSource only allows two specific types of objects, dataSourceRef\n  allows any non-core object, as well as PersistentVolumeClaim objects.\n* While dataSource ignores disallowed values (dropping them), dataSourceRef\n  preserves all values, and generates an error if a disallowed value is\n  specified.\n* While dataSource only allows local objects, dataSourceRef allows objects\n  in any namespaces.\n(Alpha) Using the namespace field of dataSourceRef requires the CrossNamespaceVolumeDataSource feature gate to be enabled.",
                                 "type": "object",
                                 "required": [
                                   "kind",
@@ -827,7 +860,7 @@
                                 }
                               },
                               "resources": {
-                                "description": "resources represents the minimum resources the volume should have.\nIf RecoverVolumeExpansionFailure feature is enabled users are allowed to specify resource requirements\nthat are lower than previous value but must still be higher than capacity recorded in the\nstatus field of the claim.\nMore info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources",
+                                "description": "resources represents the minimum resources the volume should have.\nUsers are allowed to specify resource requirements\nthat are lower than previous value but must still be higher than capacity recorded in the\nstatus field of the claim.\nMore info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#resources",
                                 "type": "object",
                                 "properties": {
                                   "limits": {
@@ -1107,7 +1140,7 @@
                     }
                   },
                   "image": {
-                    "description": "image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.\nThe volume is resolved at pod startup depending on which PullPolicy value is provided:\n- Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails.\n- Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present.\n- IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.\nThe volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation.\nA failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message.\nThe types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field.\nThe OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images.\nThe volume will be mounted read-only (ro) and non-executable files (noexec).\nSub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33.\nThe field spec.securityContext.fsGroupChangePolicy has no effect on this volume type.",
+                    "description": "image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.\nThe volume is resolved at pod startup depending on which PullPolicy value is provided:\n- Always: the kubelet always attempts to pull the reference. Container creation will fail If the pull fails.\n- Never: the kubelet never pulls the reference and only uses a local image or artifact. Container creation will fail if the reference isn't present.\n- IfNotPresent: the kubelet pulls if the reference isn't already present on disk. Container creation will fail if the reference isn't present and the pull fails.\nThe volume gets re-resolved if the pod gets deleted and recreated, which means that new remote content will become available on pod recreation.\nA failure to resolve or pull the image during pod startup will block containers from starting and may add significant latency. Failures will be retried using normal volume backoff and will be reported on the pod reason and message.\nThe types of objects that may be mounted by this volume are defined by the container runtime implementation on a host machine and at minimum must include all valid types supported by the container image field.\nThe OCI object gets mounted in a single directory (spec.containers[*].volumeMounts.mountPath) by merging the manifest layers in the same way as for container images.\nThe volume will be mounted read-only (ro).\nSub path mounts for containers are not supported (spec.containers[*].volumeMounts.subpath) before 1.33.\nThe field spec.securityContext.fsGroupChangePolicy has no effect on this volume type.",
                     "type": "object",
                     "properties": {
                       "pullPolicy": {
@@ -1250,7 +1283,7 @@
                     }
                   },
                   "portworxVolume": {
-                    "description": "portworxVolume represents a portworx volume attached and mounted on kubelets host machine.\nDeprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type\nare redirected to the pxd.portworx.com CSI driver when the CSIMigrationPortworx feature-gate\nis on.",
+                    "description": "portworxVolume represents a portworx volume attached and mounted on kubelets host machine.\nDeprecated: PortworxVolume is deprecated. All operations for the in-tree portworxVolume type\nare redirected to the pxd.portworx.com CSI driver.",
                     "type": "object",
                     "required": [
                       "volumeID"
@@ -1278,6 +1311,11 @@
                         "description": "defaultMode are the mode bits used to set permissions on created files by default.\nMust be an octal value between 0000 and 0777 or a decimal value between 0 and 511.\nYAML accepts both octal and decimal values, JSON requires decimal values for mode bits.\nDirectories within the path are not affected by this setting.\nThis might be in conflict with other options that affect the file\nmode, like fsGroup, and the result can be other mode bits set.",
                         "type": "integer",
                         "format": "int32"
+                      },
+                      "defaultUser": {
+                        "description": "defaultUser is Optional: The owner UID of the created files by default.\nThe defaultUser field is only used as a fallback when the item-level user field is unset.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                        "type": "integer",
+                        "format": "int64"
                       },
                       "sources": {
                         "description": "sources is the list of volume projections. Each entry in this list\nhandles one source.",
@@ -1353,6 +1391,11 @@
                                 "signerName": {
                                   "description": "Select all ClusterTrustBundles that match this signer name.\nMutually-exclusive with name.  The contents of all selected\nClusterTrustBundles will be unified and deduplicated.",
                                   "type": "string"
+                                },
+                                "user": {
+                                  "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                  "type": "integer",
+                                  "format": "int64"
                                 }
                               }
                             },
@@ -1383,6 +1426,11 @@
                                       "path": {
                                         "description": "path is the relative path of the file to map the key to.\nMay not be an absolute path.\nMay not contain the path element '..'.\nMay not start with the string '..'.",
                                         "type": "string"
+                                      },
+                                      "user": {
+                                        "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                        "type": "integer",
+                                        "format": "int64"
                                       }
                                     }
                                   },
@@ -1471,6 +1519,11 @@
                                           }
                                         },
                                         "x-kubernetes-map-type": "atomic"
+                                      },
+                                      "user": {
+                                        "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                        "type": "integer",
+                                        "format": "int64"
                                       }
                                     }
                                   },
@@ -1510,6 +1563,18 @@
                                 "signerName": {
                                   "description": "Kubelet's generated CSRs will be addressed to this signer.",
                                   "type": "string"
+                                },
+                                "user": {
+                                  "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                  "type": "integer",
+                                  "format": "int64"
+                                },
+                                "userAnnotations": {
+                                  "description": "userAnnotations allow pod authors to pass additional information to\nthe signer implementation.  Kubernetes does not restrict or validate this\nmetadata in any way.\nThese values are copied verbatim into the `spec.unverifiedUserAnnotations` field of\nthe PodCertificateRequest objects that Kubelet creates.\nEntries are subject to the same validation as object metadata annotations,\nwith the addition that all keys must be domain-prefixed. No restrictions\nare placed on values, except an overall size limitation on the entire field.\nSigners should document the keys and values they support. Signers should\ndeny requests that contain keys they do not recognize.",
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  }
                                 }
                               }
                             },
@@ -1540,6 +1605,11 @@
                                       "path": {
                                         "description": "path is the relative path of the file to map the key to.\nMay not be an absolute path.\nMay not contain the path element '..'.\nMay not start with the string '..'.",
                                         "type": "string"
+                                      },
+                                      "user": {
+                                        "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                        "type": "integer",
+                                        "format": "int64"
                                       }
                                     }
                                   },
@@ -1576,6 +1646,11 @@
                                 "path": {
                                   "description": "path is the path relative to the mount point of the file to project the\ntoken into.",
                                   "type": "string"
+                                },
+                                "user": {
+                                  "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                                  "type": "integer",
+                                  "format": "int64"
                                 }
                               }
                             }
@@ -1746,6 +1821,11 @@
                         "type": "integer",
                         "format": "int32"
                       },
+                      "defaultUser": {
+                        "description": "defaultUser is Optional: The owner UID of the created files by default.\nThe defaultUser field is only used as a fallback when the item-level user field is unset.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                        "type": "integer",
+                        "format": "int64"
+                      },
                       "items": {
                         "description": "items If unspecified, each key-value pair in the Data field of the referenced\nSecret will be projected into the volume as a file whose name is the\nkey and content is the value. If specified, the listed keys will be\nprojected into the specified paths, and unlisted keys will not be\npresent. If a key is specified which is not present in the Secret,\nthe volume setup will error unless it is marked optional. Paths must be\nrelative and may not contain the '..' path or start with '..'.",
                         "type": "array",
@@ -1769,6 +1849,11 @@
                             "path": {
                               "description": "path is the relative path of the file to map the key to.\nMay not be an absolute path.\nMay not contain the path element '..'.\nMay not start with the string '..'.",
                               "type": "string"
+                            },
+                            "user": {
+                              "description": "user is Optional: The owner UID of the created file.\nIf specified, the item-level user field takes precedence over defaultUser.\n(Alpha) This field requires the AtomicWriteVolumeUserFields feature gate to be enabled.",
+                              "type": "integer",
+                              "format": "int64"
                             }
                           }
                         },
@@ -1862,6 +1947,17 @@
                   "description": "IPFamilyPolicy represents the dual-stack-ness requested or required by\nthis Service. If there is no value provided, then this field will be set\nto SingleStack. Services can be \"SingleStack\" (a single IP family),\n\"PreferDualStack\" (two IP families on dual-stack configured clusters or\na single IP family on single-stack clusters), or \"RequireDualStack\"\n(two IP families on dual-stack configured clusters, otherwise fail).",
                   "type": "string"
                 },
+                "loadBalancerClass": {
+                  "description": "LoadBalancerClass is the class of the load balancer implementation\nto use for the Envoy Service when Type is LoadBalancerService.\nThis maps to Service.spec.loadBalancerClass.\nOnce set, it cannot be changed without recreating the Service.\nOnly applies when Type is LoadBalancerService.",
+                  "type": "string"
+                },
+                "loadBalancerSourceRanges": {
+                  "description": "LoadBalancerSourceRanges is an optional list of IP ranges in CIDR form\nwhich are allowed to access the LoadBalancer type Envoy Service.\nThis maps to Service.spec.loadBalancerSourceRanges.\nThis field may be ignored if the cloud-provider does not support it.\nOnly applies when Type is LoadBalancerService.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
                 "serviceAnnotations": {
                   "description": "ServiceAnnotations is the annotations to add to\nthe provisioned Envoy service.",
                   "type": "object",
@@ -1902,7 +1998,7 @@
                         "type": "string"
                       },
                       "operator": {
-                        "description": "Operator represents a key's relationship to the value.\nValid operators are Exists and Equal. Defaults to Equal.\nExists is equivalent to wildcard for value, so that a pod can\ntolerate all taints of a particular category.",
+                        "description": "Operator represents a key's relationship to the value.\nValid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.\nExists is equivalent to wildcard for value, so that a pod can\ntolerate all taints of a particular category.\nLt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).",
                         "type": "string"
                       },
                       "tolerationSeconds": {
@@ -2071,27 +2167,32 @@
                         "maxConnections": {
                           "description": "The maximum number of connections that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.",
                           "type": "integer",
-                          "format": "int32"
+                          "format": "int32",
+                          "minimum": 0
                         },
                         "maxPendingRequests": {
                           "description": "The maximum number of pending requests that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.",
                           "type": "integer",
-                          "format": "int32"
+                          "format": "int32",
+                          "minimum": 0
                         },
                         "maxRequests": {
                           "description": "The maximum parallel requests a single Envoy instance allows to the Kubernetes Service; defaults to 1024",
                           "type": "integer",
-                          "format": "int32"
+                          "format": "int32",
+                          "minimum": 0
                         },
                         "maxRetries": {
                           "description": "The maximum number of parallel retries a single Envoy instance allows to the Kubernetes Service; defaults to 3.",
                           "type": "integer",
-                          "format": "int32"
+                          "format": "int32",
+                          "minimum": 0
                         },
                         "perHostMaxConnections": {
                           "description": "PerHostMaxConnections is the maximum number of connections\nthat Envoy will allow to each individual host in a cluster.",
                           "type": "integer",
-                          "format": "int32"
+                          "format": "int32",
+                          "minimum": 0
                         }
                       }
                     },
@@ -2117,6 +2218,13 @@
                       "properties": {
                         "cipherSuites": {
                           "description": "CipherSuites defines the TLS ciphers to be supported by Envoy TLS\nlisteners when negotiating TLS 1.2. Ciphers are validated against the\nset that Envoy supports by default. This parameter should only be used\nby advanced users. Note that these will be ignored when TLS 1.3 is in\nuse.\nThis field is optional; when it is undefined, a Contour-managed ciphersuite list\nwill be used, which may be updated to keep it secure.\nContour's default list is:\n  - \"[ECDHE-ECDSA-AES128-GCM-SHA256|ECDHE-ECDSA-CHACHA20-POLY1305]\"\n  - \"[ECDHE-RSA-AES128-GCM-SHA256|ECDHE-RSA-CHACHA20-POLY1305]\"\n  - \"ECDHE-ECDSA-AES256-GCM-SHA384\"\n  - \"ECDHE-RSA-AES256-GCM-SHA384\"\nCiphers provided are validated against the following list:\n  - \"[ECDHE-ECDSA-AES128-GCM-SHA256|ECDHE-ECDSA-CHACHA20-POLY1305]\"\n  - \"[ECDHE-RSA-AES128-GCM-SHA256|ECDHE-RSA-CHACHA20-POLY1305]\"\n  - \"ECDHE-ECDSA-AES128-GCM-SHA256\"\n  - \"ECDHE-RSA-AES128-GCM-SHA256\"\n  - \"ECDHE-ECDSA-AES128-SHA\"\n  - \"ECDHE-RSA-AES128-SHA\"\n  - \"AES128-GCM-SHA256\"\n  - \"AES128-SHA\"\n  - \"ECDHE-ECDSA-AES256-GCM-SHA384\"\n  - \"ECDHE-RSA-AES256-GCM-SHA384\"\n  - \"ECDHE-ECDSA-AES256-SHA\"\n  - \"ECDHE-RSA-AES256-SHA\"\n  - \"AES256-GCM-SHA384\"\n  - \"AES256-SHA\"\nContour recommends leaving this undefined unless you are sure you must.\nSee: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto#extensions-transport-sockets-tls-v3-tlsparameters\nNote: This list is a superset of what is valid for stock Envoy builds and those using BoringSSL FIPS.",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "ecdhCurves": {
+                          "description": "ECDHCurves defines the ECDH curves that Envoy TLS listeners will use\nfor key exchange during TLS handshakes. This controls the list of\nsupported key exchange groups advertised to TLS clients. Curves are\nvalidated against the set that Envoy supports via BoringSSL.\nThis field is optional; when it is undefined, Envoy's built-in\ndefaults are used (currently X25519, P-256). When defined, the list\nmust be in order of preference, with the most preferred curve first.\nCurves provided are validated against the following list:\n  - \"X25519\"\n  - \"P-256\"\n  - \"P-384\"\n  - \"P-521\"\n  - \"X25519MLKEM768\"\n  - \"MLKEM1024\"\nSee: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto#extensions-transport-sockets-tls-v3-tlsparameters",
                           "type": "array",
                           "items": {
                             "type": "string"
@@ -2204,7 +2312,7 @@
                       "type": "object",
                       "properties": {
                         "algorithm": {
-                          "description": "Algorithm selects the response compression type applied in the compression HTTP filter of the default Listener filters.\nValues: `gzip` (default), `brotli`, `zstd`, `disabled`.\nSetting this to `disabled` will make Envoy skip \"Accept-Encoding: gzip,deflate\" request header and always return uncompressed response.",
+                          "description": "Algorithm selects a single response compression type applied in the compression HTTP filter of the default Listener filters.\nValues: `gzip` (default), `brotli`, `zstd`, `disabled`.\nSetting this to `disabled` will make Envoy not compress responses. Responses already compressed by the upstream are passed through unchanged.\nMutually exclusive with Algorithms.\nDeprecated: use Algorithms instead. An empty Algorithms list disables compression.",
                           "type": "string",
                           "enum": [
                             "gzip",
@@ -2212,8 +2320,34 @@
                             "zstd",
                             "disabled"
                           ]
+                        },
+                        "algorithms": {
+                          "description": "Algorithms selects the response compression types applied in the default HTTP Listener filter chain.\nThis field is a tri-state:\n- omitted: use gzip (default)\n- empty list: disable compression\n- populated list: install one compressor filter per entry and negotiate from Accept-Encoding\nThe first entry is preferred if the client accepts it and has no stronger preference.\nValues: `gzip`, `brotli`, `zstd`. Cannot include `disabled`; use an empty list to disable.\nMutually exclusive with Algorithm.",
+                          "type": "array",
+                          "maxItems": 3,
+                          "items": {
+                            "description": "CompressionAlgorithm defines the type of compression algorithm applied in default HTTP listener filter chain.\nAllowable values are defined as names of well known compression algorithms.",
+                            "type": "string",
+                            "enum": [
+                              "gzip",
+                              "brotli",
+                              "zstd"
+                            ]
+                          },
+                          "x-kubernetes-validations": [
+                            {
+                              "rule": "self.all(x, self.exists_one(y, y == x))",
+                              "message": "duplicate compression algorithm"
+                            }
+                          ]
                         }
-                      }
+                      },
+                      "x-kubernetes-validations": [
+                        {
+                          "rule": "!(has(self.algorithm) \u0026\u0026 has(self.algorithms))",
+                          "message": "only one of algorithm and algorithms can be set"
+                        }
+                      ]
                     },
                     "connectionBalancer": {
                       "description": "ConnectionBalancer. If the value is exact, the listener will use the exact connection balancer\nSee https://www.envoyproxy.io/docs/envoy/latest/api-v2/api/v2/listener.proto#envoy-api-msg-listener-connectionbalanceconfig\nfor more information.\nValues: (empty string): use the default ConnectionBalancer, `exact`: use the Exact ConnectionBalancer.\nOther values will produce an error.",
@@ -2239,6 +2373,18 @@
                       "format": "int32",
                       "minimum": 1
                     },
+                    "maxConnectionsToAcceptPerSocketEvent": {
+                      "description": "MaxConnectionsToAcceptPerSocketEvent defines the maximum number of connections Envoy will accept from the kernel per event loop iteration. If no value is provided, Envoy will accept all pending connections at once. It is recommended to set this to a low value.",
+                      "type": "integer",
+                      "format": "int32",
+                      "minimum": 1
+                    },
+                    "maxRequestBodyBytes": {
+                      "description": "MaxRequestBodyBytes defines the maximum request body size in bytes for all routes.\nRequests with a larger body are rejected with 413. Minimum value is 1.\nIf not specified, there is no limit.\nNote: Not compatible with WebSocket or gRPC client-streaming and\nbidirectional streaming calls. The limit counts the total data the client\nsends over the connection or call, so long-lived streams are closed once\nit is exceeded, even if each message is small. Clients see a connection\nreset or a failed gRPC call instead of 413.",
+                      "type": "integer",
+                      "format": "int64",
+                      "minimum": 1
+                    },
                     "maxRequestsPerConnection": {
                       "description": "Defines the maximum requests for downstream connections. If not specified, there is no limit.\nsee https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/protocol.proto#envoy-v3-api-msg-config-core-v3-httpprotocoloptions\nfor more information.",
                       "type": "integer",
@@ -2256,6 +2402,44 @@
                       "type": "integer",
                       "format": "int32",
                       "minimum": 1
+                    },
+                    "proxyProtocolSettings": {
+                      "description": "ProxyProtocolSettings configures how Envoy uses the PROXY protocol header.\nRequires useProxyProtocol.",
+                      "type": "object",
+                      "properties": {
+                        "httpDestinationPorts": {
+                          "description": "HTTPDestinationPorts lists the PROXY protocol destination ports for which\nX-Forwarded-Proto is set to \"http\", for example 80.",
+                          "type": "array",
+                          "maxItems": 16,
+                          "items": {
+                            "type": "integer",
+                            "format": "int32",
+                            "maximum": 65535,
+                            "minimum": 1
+                          }
+                        },
+                        "httpsDestinationPorts": {
+                          "description": "HTTPSDestinationPorts lists the PROXY protocol destination ports for which\nX-Forwarded-Proto is set to \"https\", for example 443, instead of deriving\nit from the TLS state of the accepted connection. Use it when a load\nbalancer terminates TLS and forwards plaintext with PROXY protocol.\nAt least one of httpsDestinationPorts and httpDestinationPorts must be set,\nand a port must not appear in both.",
+                          "type": "array",
+                          "maxItems": 16,
+                          "items": {
+                            "type": "integer",
+                            "format": "int32",
+                            "maximum": 65535,
+                            "minimum": 1
+                          }
+                        }
+                      },
+                      "x-kubernetes-validations": [
+                        {
+                          "rule": "(has(self.httpsDestinationPorts) \u0026\u0026 size(self.httpsDestinationPorts) \u003e 0) || (has(self.httpDestinationPorts) \u0026\u0026 size(self.httpDestinationPorts) \u003e 0)",
+                          "message": "at least one of httpsDestinationPorts or httpDestinationPorts must be set"
+                        },
+                        {
+                          "rule": "!has(self.httpsDestinationPorts) || !has(self.httpDestinationPorts) || !self.httpsDestinationPorts.exists(p, p in self.httpDestinationPorts)",
+                          "message": "a port must not be in both httpsDestinationPorts and httpDestinationPorts"
+                        }
+                      ]
                     },
                     "serverHeaderTransformation": {
                       "description": "Defines the action to be applied to the Server header on the response path.\nWhen configured as overwrite, overwrites any Server header with \"envoy\".\nWhen configured as append_if_absent, if a Server header is present, pass it through, otherwise set it to \"envoy\".\nWhen configured as pass_through, pass through the value of the Server header, and do not append a header if none is present.\nValues: `overwrite` (default), `append_if_absent`, `pass_through`\nOther values will produce an error.\nContour's default is overwrite.",
@@ -2292,6 +2476,27 @@
                             "type": "string"
                           }
                         },
+                        "ecdhCurves": {
+                          "description": "ECDHCurves defines the ECDH curves that Envoy TLS listeners will use\nfor key exchange during TLS handshakes. This controls the list of\nsupported key exchange groups advertised to TLS clients. Curves are\nvalidated against the set that Envoy supports via BoringSSL.\nThis field is optional; when it is undefined, Envoy's built-in\ndefaults are used (currently X25519, P-256). When defined, the list\nmust be in order of preference, with the most preferred curve first.\nCurves provided are validated against the following list:\n  - \"X25519\"\n  - \"P-256\"\n  - \"P-384\"\n  - \"P-521\"\n  - \"X25519MLKEM768\"\n  - \"MLKEM1024\"\nSee: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/transport_sockets/tls/v3/common.proto#extensions-transport-sockets-tls-v3-tlsparameters",
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "fingerprint": {
+                          "description": "Fingerprint defines TLS fingerprinting configuration\nfor the TLS Inspector listener filter.",
+                          "type": "object",
+                          "properties": {
+                            "ja3": {
+                              "description": "JA3 enables JA3 fingerprinting in the TLS Inspector.\nWhen true, populates JA3 hash in dynamic metadata.",
+                              "type": "boolean"
+                            },
+                            "ja4": {
+                              "description": "JA4 enables JA4 fingerprinting in the TLS Inspector.\nWhen true, populates JA4 hash in dynamic metadata.",
+                              "type": "boolean"
+                            }
+                          }
+                        },
                         "maximumProtocolVersion": {
                           "description": "MaximumProtocolVersion is the maximum TLS version this vhost should\nnegotiate.\nValues: `1.2`, `1.3`(default).\nOther values will produce an error.",
                           "type": "string"
@@ -2306,7 +2511,13 @@
                       "description": "Use PROXY protocol for all listeners.\nContour's default is false.",
                       "type": "boolean"
                     }
-                  }
+                  },
+                  "x-kubernetes-validations": [
+                    {
+                      "rule": "!has(self.proxyProtocolSettings) || (has(self.useProxyProtocol) \u0026\u0026 self.useProxyProtocol)",
+                      "message": "proxyProtocolSettings requires useProxyProtocol"
+                    }
+                  ]
                 },
                 "logging": {
                   "description": "Logging defines how Envoy's logs can be configured.",
@@ -2401,6 +2612,13 @@
                     }
                   }
                 },
+                "runtimeSettings": {
+                  "description": "RuntimeSettings allows overriding arbitrary Envoy runtime settings,\nintended for cases such as disabling a new Envoy feature that breaks existing functionality.\nNote that any settings managed by Contour will take precedence and overwrite user-defined values for the same keys.\nKeys are not validated and unrecognized keys are silently ignored.\nSee https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/operations/runtime\nThe following runtime keys are managed by Contour and cannot be overridden:\n- re2.max_program_size.error_level (always set)\n- re2.max_program_size.warn_level (always set)\n- http.max_requests_per_io_cycle (set when spec.envoy.listener.maxRequestsPerIOCycle is configured)\n- envoy.resource_limits.listener.\u003cname\u003e.connection_limit (set when spec.envoy.listener.maxConnectionsPerListener is configured)",
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
                 "service": {
                   "description": "Service holds Envoy service parameters for setting Ingress status.\nContour's default is { namespace: \"projectcontour\", name: \"envoy\" }.",
                   "type": "object",
@@ -2486,7 +2704,7 @@
               }
             },
             "globalExtAuth": {
-              "description": "GlobalExternalAuthorization allows envoys external authorization filter\nto be enabled for all virtual hosts.",
+              "description": "GlobalExternalAuthorization allows envoys external authorization filter\nto be enabled for all HTTPProxy virtual hosts.",
               "type": "object",
               "properties": {
                 "authPolicy": {
@@ -2531,10 +2749,107 @@
                   "description": "If FailOpen is true, the client request is forwarded to the upstream service\neven if the authorization server fails to respond. This field should not be\nset in most cases. It is intended for use only while migrating applications\nfrom internal authorization to Contour external authorization.",
                   "type": "boolean"
                 },
+                "httpSettings": {
+                  "description": "HTTPAuthorizationServerSettings defines configurations for interacting with an external HTTP authorization server.",
+                  "type": "object",
+                  "properties": {
+                    "allowedAuthorizationHeaders": {
+                      "description": "AllowedAuthorizationHeaders specifies client request headers that will be sent to the authorization server.\nHost, Method, Path, Content-Length, and Authorization headers are additionally included in the list.",
+                      "type": "array",
+                      "items": {
+                        "description": "HTTPAuthorizationServerAllowedHeaders specifies how to conditionally match against allowed headers\nin the context of HTTP authorization. Regex support is intentionally excluded to simplify the user\nexperience and prevent potential issues. Only one of Prefix, Exact, Suffix or Contains must be provided.",
+                        "type": "object",
+                        "properties": {
+                          "contains": {
+                            "description": "Contains specifies a substring that must be present in the header name.",
+                            "type": "string"
+                          },
+                          "exact": {
+                            "description": "Exact specifies a string that the header name must be equal to.",
+                            "type": "string"
+                          },
+                          "ignoreCase": {
+                            "description": "IgnoreCase specifies whether string matching should be case-insensitive.",
+                            "type": "boolean"
+                          },
+                          "prefix": {
+                            "description": "Prefix defines a prefix match for the header name.",
+                            "type": "string"
+                          },
+                          "suffix": {
+                            "description": "Suffix defines a suffix match for a header name.",
+                            "type": "string"
+                          }
+                        },
+                        "x-kubernetes-validations": [
+                          {
+                            "rule": "(has(self.exact) ? 1 : 0) + (has(self.prefix) ? 1 : 0) + (has(self.suffix) ? 1 : 0) + (has(self.contains) ? 1 : 0) == 1",
+                            "message": "only one of prefix, suffix, exact, and contains should be set in the allowedHeader"
+                          }
+                        ]
+                      }
+                    },
+                    "allowedUpstreamHeaders": {
+                      "description": "AllowedUpstreamHeaders specifies response headers from the authorization server\nthat may be added to the original client request before sending it to the upstream.",
+                      "type": "array",
+                      "items": {
+                        "description": "HTTPAuthorizationServerAllowedHeaders specifies how to conditionally match against allowed headers\nin the context of HTTP authorization. Regex support is intentionally excluded to simplify the user\nexperience and prevent potential issues. Only one of Prefix, Exact, Suffix or Contains must be provided.",
+                        "type": "object",
+                        "properties": {
+                          "contains": {
+                            "description": "Contains specifies a substring that must be present in the header name.",
+                            "type": "string"
+                          },
+                          "exact": {
+                            "description": "Exact specifies a string that the header name must be equal to.",
+                            "type": "string"
+                          },
+                          "ignoreCase": {
+                            "description": "IgnoreCase specifies whether string matching should be case-insensitive.",
+                            "type": "boolean"
+                          },
+                          "prefix": {
+                            "description": "Prefix defines a prefix match for the header name.",
+                            "type": "string"
+                          },
+                          "suffix": {
+                            "description": "Suffix defines a suffix match for a header name.",
+                            "type": "string"
+                          }
+                        },
+                        "x-kubernetes-validations": [
+                          {
+                            "rule": "(has(self.exact) ? 1 : 0) + (has(self.prefix) ? 1 : 0) + (has(self.suffix) ? 1 : 0) + (has(self.contains) ? 1 : 0) == 1",
+                            "message": "only one of prefix, suffix, exact, and contains should be set in the allowedHeader"
+                          }
+                        ]
+                      }
+                    },
+                    "pathPrefix": {
+                      "description": "PathPrefix Sets a prefix to the value of authorization request header Path.",
+                      "type": "string"
+                    }
+                  }
+                },
                 "responseTimeout": {
                   "description": "ResponseTimeout configures maximum time to wait for a check response from the authorization server.\nTimeout durations are expressed in the Go [Duration format](https://godoc.org/time#ParseDuration).\nValid time units are \"ns\", \"us\" (or \"µs\"), \"ms\", \"s\", \"m\", \"h\".\nThe string \"infinity\" is also a valid input and specifies no timeout.",
                   "type": "string",
-                  "pattern": "^(((\\d*(\\.\\d*)?h)|(\\d*(\\.\\d*)?m)|(\\d*(\\.\\d*)?s)|(\\d*(\\.\\d*)?ms)|(\\d*(\\.\\d*)?us)|(\\d*(\\.\\d*)?µs)|(\\d*(\\.\\d*)?ns))+|infinity|infinite)$"
+                  "pattern": "^(((\\d*(\\.\\d*)?h)|(\\d*(\\.\\d*)?m)|(\\d*(\\.\\d*)?s)|(\\d*(\\.\\d*)?ms)|(\\d*(\\.\\d*)?us)|(\\d*(\\.\\d*)?µs)|(\\d*(\\.\\d*)?ns))+|infinity|infinite)$",
+                  "x-kubernetes-validations": [
+                    {
+                      "rule": "self == 'infinity' || self == 'infinite' || duration(self) \u003c duration('4294967296s')",
+                      "message": "must be less than 4294967296s"
+                    }
+                  ]
+                },
+                "serviceType": {
+                  "description": "ServiceType sets the protocol used to communicate with\nthe external authorization server.",
+                  "type": "string",
+                  "default": "grpc",
+                  "enum": [
+                    "http",
+                    "grpc"
+                  ]
                 },
                 "withRequestBody": {
                   "description": "WithRequestBody specifies configuration for sending the client request's body to authorization server.",
@@ -2557,7 +2872,13 @@
                     }
                   }
                 }
-              }
+              },
+              "x-kubernetes-validations": [
+                {
+                  "rule": "!has(self.httpSettings) || self.serviceType == 'http'",
+                  "message": "httpSettings can only be set when serviceType is 'http'"
+                }
+              ]
             },
             "health": {
               "description": "Health defines the endpoints Contour uses to serve health checks.\nContour's default is { address: \"0.0.0.0\", port: 8000 }.",
@@ -2772,7 +3093,8 @@
                                     "headerName": {
                                       "description": "HeaderName defines the name of the header to look for on the request.",
                                       "type": "string",
-                                      "minLength": 1
+                                      "minLength": 1,
+                                      "pattern": "^[^\\x00\\r\\n]*$"
                                     }
                                   }
                                 },
@@ -2813,7 +3135,9 @@
                                           },
                                           "name": {
                                             "description": "Name is the name of the header to match against. Name is required.\nHeader names are case insensitive.",
-                                            "type": "string"
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "pattern": "^[^\\x00\\r\\n]*$"
                                           },
                                           "notcontains": {
                                             "description": "NotContains specifies a substring that must not be present\nin the header value.",
@@ -2902,6 +3226,10 @@
                 "extensionService"
               ],
               "properties": {
+                "clientSampling": {
+                  "description": "ClientSampling defines the sampling rate when x-client-trace-id header is set.\ncontour's default is 100.",
+                  "type": "string"
+                },
                 "customTags": {
                   "description": "CustomTags defines a list of custom tags with unique tag name.",
                   "type": "array",
@@ -2954,6 +3282,10 @@
                 },
                 "overallSampling": {
                   "description": "OverallSampling defines the sampling rate of trace data.\ncontour's default is 100.",
+                  "type": "string"
+                },
+                "randomSampling": {
+                  "description": "RandomSampling defines the random sampling rate for all requests.\ncontour's default is 100.",
                   "type": "string"
                 },
                 "serviceName": {

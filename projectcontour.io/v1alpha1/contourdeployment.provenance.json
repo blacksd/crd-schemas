@@ -8,16 +8,16 @@
   "source": {
     "name": "contour",
     "type": "url",
-    "url": "https://raw.githubusercontent.com/projectcontour/contour/v1.33.2/examples/contour/01-crds.yaml",
-    "version": "v1.33.2",
+    "url": "https://raw.githubusercontent.com/projectcontour/contour/{version}/examples/contour/01-crds.yaml",
+    "version": "v1.34.0",
     "license": "Apache-2.0",
     "homepage": "https://projectcontour.io"
   },
   "extraction": {
-    "timestamp": "2026-03-05T11:37:31Z",
-    "toolVersion": "crd-schemas v0.1.0"
+    "timestamp": "2026-12-21T23:39:04Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "a69a25134f07b69ed6ef2ec5fbb1baeac320e23249731a8a720f703a31031d7d"
+    "sha256": "895976f591c528096fa2773e9d3fc1ff22cde43c018f122539ba63b9d171ad5a"
   }
 }
