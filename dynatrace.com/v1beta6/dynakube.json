@@ -6922,9 +6922,6 @@
             },
             "sqlExtensionExecutor": {
               "type": "object",
-              "required": [
-                "imageRef"
-              ],
               "properties": {
                 "imageRef": {
                   "type": "object",
