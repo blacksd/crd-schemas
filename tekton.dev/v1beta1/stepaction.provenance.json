@@ -8,16 +8,16 @@
   "source": {
     "name": "tekton-pipelines",
     "type": "url",
-    "url": "https://github.com/tektoncd/pipeline/releases/download/v1.10.0/release.yaml",
-    "version": "v1.10.0",
+    "url": "https://github.com/tektoncd/pipeline/releases/download/{version}/release.yaml",
+    "version": "v1.20.0",
     "license": "Apache-2.0",
     "homepage": "https://tekton.dev"
   },
   "extraction": {
-    "timestamp": "2026-03-05T11:37:31Z",
-    "toolVersion": "crd-schemas v0.1.0"
+    "timestamp": "2026-12-25T14:12:23Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "314f522ae9e504a4b76ba1ac3144f3e4a7d73f6e4779c95cf4194a7f0def03b8"
+    "sha256": "7e4ce56a98c47d17416785ed70919196d9f7c1d4a80d221ea7246a76176750aa"
   }
 }
