@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:b048da6f-1e82-429f-91c7-ebea1d2ab634",
-  "version": 3,
+  "version": 4,
   "metadata": {
-    "timestamp": "2026-04-04T01:32:21Z",
+    "timestamp": "2026-12-26T22:38:44Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
     {
       "type": "library",
       "name": "kong-ingress",
-      "version": "0.24.0",
+      "version": "0.25.0",
       "licenses": [
         {
           "license": {
