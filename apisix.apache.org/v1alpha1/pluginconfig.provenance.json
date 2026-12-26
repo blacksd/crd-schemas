@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://charts.apiseven.com",
     "chart": "apisix-ingress-controller",
-    "version": "1.1.2",
+    "version": "1.6.0",
     "license": "Apache-2.0",
     "homepage": "https://apisix.apache.org",
     "include": [
@@ -18,10 +18,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-03-07T06:28:02Z",
-    "toolVersion": "crd-schemas v0.1.0"
+    "timestamp": "2026-12-26T09:27:49Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "fff08a8441c6680a8f91957a5bc7965d0b975631c9a93ebf23e933213f2e1714"
+    "sha256": "fedcc5ef638e51bafd9523ca0ad932af69a81873cde497e23de12b01d10e18e1"
   }
 }
