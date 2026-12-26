@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://altinity.github.io/clickhouse-operator",
     "chart": "altinity-clickhouse-operator",
-    "version": "0.28.0",
+    "version": "0.28.1",
     "license": "Apache-2.0",
     "homepage": "https://github.com/Altinity/clickhouse-operator",
     "include": [
@@ -18,10 +18,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-12-08T05:33:48Z",
+    "timestamp": "2026-12-26T03:45:52Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "3d93c035bf87b41ac602c6986ad2830f9cbc29344845bd9c9424471a58f4f769"
+    "sha256": "a216fa61452c01184fe5a52bdbcc6aaf4ea6054af4321e0a021e9238044c452b"
   }
 }
