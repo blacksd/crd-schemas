@@ -1,0 +1,24 @@
+{
+  "schema": "identitycenterconfiguration.json",
+  "crd": {
+    "group": "lakeformation.aws.m.upbound.io",
+    "kind": "IdentityCenterConfiguration",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-aws",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-aws",
+    "path": "package/crds",
+    "version": "v2.11.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-aws"
+  },
+  "extraction": {
+    "timestamp": "2026-12-26T13:16:20Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "57de05a2e63197dd161f43aa90b3df6b6ebc51b9001d1ef9f5fc0ee05c0f56e1"
+  }
+}

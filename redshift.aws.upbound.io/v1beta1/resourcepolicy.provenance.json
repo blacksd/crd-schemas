@@ -1,0 +1,24 @@
+{
+  "schema": "resourcepolicy.json",
+  "crd": {
+    "group": "redshift.aws.upbound.io",
+    "kind": "ResourcePolicy",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-aws",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-aws",
+    "path": "package/crds",
+    "version": "v2.11.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-aws"
+  },
+  "extraction": {
+    "timestamp": "2026-12-26T13:16:20Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "effc0fc0ed1653ca15c514b0467741983e6751213265e69380256cce6553024e"
+  }
+}

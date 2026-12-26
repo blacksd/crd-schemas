@@ -1,0 +1,24 @@
+{
+  "schema": "optin.json",
+  "crd": {
+    "group": "lakeformation.aws.upbound.io",
+    "kind": "OptIn",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-aws",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-aws",
+    "path": "package/crds",
+    "version": "v2.11.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-aws"
+  },
+  "extraction": {
+    "timestamp": "2026-12-26T13:16:20Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "a1b5ab228d7c1f59c810bd1596066523e80c1a88f3ebebf1fb907d866b169b89"
+  }
+}

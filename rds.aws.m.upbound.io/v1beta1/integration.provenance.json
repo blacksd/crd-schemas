@@ -1,0 +1,24 @@
+{
+  "schema": "integration.json",
+  "crd": {
+    "group": "rds.aws.m.upbound.io",
+    "kind": "Integration",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-aws",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-aws",
+    "path": "package/crds",
+    "version": "v2.11.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-aws"
+  },
+  "extraction": {
+    "timestamp": "2026-12-26T13:16:20Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "68b85f56d12eea4a73c8516508384850e319215803c36f6c92d79437fdebe7d1"
+  }
+}

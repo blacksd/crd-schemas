@@ -1,0 +1,24 @@
+{
+  "schema": "resourcelftagattachment.json",
+  "crd": {
+    "group": "lakeformation.aws.m.upbound.io",
+    "kind": "ResourceLFTagAttachment",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-aws",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-aws",
+    "path": "package/crds",
+    "version": "v2.11.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-aws"
+  },
+  "extraction": {
+    "timestamp": "2026-12-26T13:16:20Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "dfe5e42e58a5a1279f828a137de0f83faf69cc1efc0b7908ea55b6818023a371"
+  }
+}
