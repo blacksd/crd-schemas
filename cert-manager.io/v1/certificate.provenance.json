@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://charts.jetstack.io",
     "chart": "cert-manager",
-    "version": "v1.21.3",
+    "version": "v1.22.0",
     "license": "Apache-2.0",
     "homepage": "https://cert-manager.io",
     "values": {
@@ -18,10 +18,10 @@
     }
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-26T18:45:54Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "1862110ef5521c28cdb825a38ffcbf7af6e92469f2c9c760a4b254eb7fea325a"
+    "sha256": "c6820ab1e4cb0a8e32b255dbdc798ce2d1bbedacf8cb7c9fdadafbf694b20a06"
   }
 }
