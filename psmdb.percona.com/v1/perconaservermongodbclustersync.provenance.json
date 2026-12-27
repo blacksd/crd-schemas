@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "https://percona.github.io/percona-helm-charts",
     "chart": "psmdb-operator",
-    "version": "1.23.2",
+    "version": "1.24.0",
     "license": "Apache-2.0",
     "homepage": "https://www.percona.com/percona-server-mongodb-kubernetes"
   },
   "extraction": {
-    "timestamp": "2026-10-06T05:49:33Z",
+    "timestamp": "2026-12-27T22:53:44Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "73a901150d65e5b2d4e5fbfaad383f4af89e28f2a8b509a8b1cfe3abd27f521c"
+    "sha256": "e4f6905c0be0a1bf8cfd4cc8daf9dc9bcbefbd22ef7db98e943a1711ced8e7d8"
   }
 }
