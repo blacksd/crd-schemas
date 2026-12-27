@@ -3251,6 +3251,23 @@
               "type": "string",
               "default": "1"
             },
+            "pdb": {
+              "description": "PodDisruptionBudget configures a PodDisruptionBudget for the Sentinel pods.\nThe top-level spec.pdb covers only the Redis pods.",
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "maxUnavailable": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "minAvailable": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
             "persistentVolumeClaimRetentionPolicy": {
               "description": "StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs\ncreated from the StatefulSet VolumeClaimTemplates.",
               "type": "object",
