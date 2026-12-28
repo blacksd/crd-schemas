@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "https://scylla-operator-charts.storage.googleapis.com/stable",
     "chart": "scylla-operator",
-    "version": "v1.22.0",
+    "version": "v1.24.0",
     "license": "Apache-2.0",
     "homepage": "https://github.com/scylladb/scylla-operator"
   },
   "extraction": {
-    "timestamp": "2026-09-04T18:27:44Z",
+    "timestamp": "2026-12-28T17:30:45Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "c852533b84d593ac4063bd9a1461ba5c17f7266b70f84ae4df1f080716e6f198"
+    "sha256": "38ae1fc7df0681e652f65acda674ebf9f31ce1a3c616d867e7f2a42d13833dcd"
   }
 }
