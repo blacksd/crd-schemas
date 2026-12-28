@@ -10,7 +10,7 @@
     "type": "helm",
     "repo": "https://traefik.github.io/charts",
     "chart": "traefik",
-    "version": "42.3.1",
+    "version": "43.4.0",
     "license": "MIT",
     "homepage": "https://traefik.io",
     "include": [
@@ -18,10 +18,10 @@
     ]
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-28T04:56:40Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "d70f87e1ef1381e2f15aece2d4648692c158b3a0da205b3d17dae3885fb5ad47"
+    "sha256": "ecd6950ac320774be51a330a20a89cf5d9a591167c7b3db269e341c4650b3ecc"
   }
 }
