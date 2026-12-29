@@ -1,0 +1,24 @@
+{
+  "schema": "queue.json",
+  "crd": {
+    "group": "storage.azure.m.upbound.io",
+    "kind": "Queue",
+    "apiVersion": "v1beta2"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "343be121bb24107bb4fa18bfacaf61d0cba2cc275461286db49b4f9d63d38b9c"
+  }
+}

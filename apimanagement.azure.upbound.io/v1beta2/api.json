@@ -123,7 +123,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "type": "object",
               "properties": {
                 "email": {
@@ -149,7 +149,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "type": "object",
               "properties": {
                 "contentFormat": {
@@ -177,7 +177,7 @@
               }
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "type": "object",
               "properties": {
                 "name": {
@@ -191,7 +191,7 @@
               }
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "type": "object",
               "properties": {
                 "authorizationServerName": {
@@ -205,7 +205,7 @@
               }
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "type": "object",
               "properties": {
                 "bearerTokenSendingMethods": {
@@ -331,7 +331,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "type": "object",
               "properties": {
                 "header": {
@@ -375,7 +375,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "type": "object",
               "properties": {
                 "email": {
@@ -401,7 +401,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "type": "object",
               "properties": {
                 "contentFormat": {
@@ -429,7 +429,7 @@
               }
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "type": "object",
               "properties": {
                 "name": {
@@ -443,7 +443,7 @@
               }
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "type": "object",
               "properties": {
                 "authorizationServerName": {
@@ -457,7 +457,7 @@
               }
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "type": "object",
               "properties": {
                 "bearerTokenSendingMethods": {
@@ -499,7 +499,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "type": "object",
               "properties": {
                 "header": {
@@ -628,7 +628,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "type": "object",
               "properties": {
                 "email": {
@@ -658,7 +658,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "type": "object",
               "properties": {
                 "contentFormat": {
@@ -694,7 +694,7 @@
               "type": "boolean"
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "type": "object",
               "properties": {
                 "name": {
@@ -708,7 +708,7 @@
               }
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "type": "object",
               "properties": {
                 "authorizationServerName": {
@@ -722,7 +722,7 @@
               }
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "type": "object",
               "properties": {
                 "bearerTokenSendingMethods": {
@@ -772,7 +772,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "type": "object",
               "properties": {
                 "header": {

@@ -34,6 +34,10 @@
               "description": "Whether to delete the domain topic when the last event subscription at the scope of the domain topic is deleted. Defaults to true.",
               "type": "boolean"
             },
+            "dataResidencyBoundary": {
+              "description": "Specifies the data residency boundary. Possible values are WithinGeopair, WithinRegion.",
+              "type": "string"
+            },
             "identity": {
               "description": "An identity block as defined below.",
               "type": "object",
@@ -127,6 +131,10 @@
             },
             "location": {
               "description": "Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.",
+              "type": "string"
+            },
+            "minimumTlsVersion": {
+              "description": "The minimum TLS version that clients can use. Possible values are 1.0, 1.1, 1.2. Default is 1.2.",
               "type": "string"
             },
             "publicNetworkAccessEnabled": {
@@ -243,6 +251,10 @@
               "description": "Whether to delete the domain topic when the last event subscription at the scope of the domain topic is deleted. Defaults to true.",
               "type": "boolean"
             },
+            "dataResidencyBoundary": {
+              "description": "Specifies the data residency boundary. Possible values are WithinGeopair, WithinRegion.",
+              "type": "string"
+            },
             "identity": {
               "description": "An identity block as defined below.",
               "type": "object",
@@ -338,6 +350,10 @@
               "description": "Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.",
               "type": "string"
             },
+            "minimumTlsVersion": {
+              "description": "The minimum TLS version that clients can use. Possible values are 1.0, 1.1, 1.2. Default is 1.2.",
+              "type": "string"
+            },
             "publicNetworkAccessEnabled": {
               "description": "Whether or not public network access is allowed for this server. Defaults to true.",
               "type": "boolean"
@@ -428,6 +444,10 @@
             "autoDeleteTopicWithLastSubscription": {
               "description": "Whether to delete the domain topic when the last event subscription at the scope of the domain topic is deleted. Defaults to true.",
               "type": "boolean"
+            },
+            "dataResidencyBoundary": {
+              "description": "Specifies the data residency boundary. Possible values are WithinGeopair, WithinRegion.",
+              "type": "string"
             },
             "endpoint": {
               "description": "The Endpoint associated with the EventGrid Domain.",
@@ -538,6 +558,10 @@
             },
             "location": {
               "description": "Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.",
+              "type": "string"
+            },
+            "minimumTlsVersion": {
+              "description": "The minimum TLS version that clients can use. Possible values are 1.0, 1.1, 1.2. Default is 1.2.",
               "type": "string"
             },
             "publicNetworkAccessEnabled": {

@@ -1,0 +1,24 @@
+{
+  "schema": "managedhardwaresecuritymoduleroledefinition.json",
+  "crd": {
+    "group": "keyvault.azure.m.upbound.io",
+    "kind": "ManagedHardwareSecurityModuleRoleDefinition",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "432d3ccd189204b0f081cb695199a9ab55c1527d30a663dd2bfa16db5b4e6375"
+  }
+}

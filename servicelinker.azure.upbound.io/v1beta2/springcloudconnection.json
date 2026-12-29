@@ -108,7 +108,7 @@
               }
             },
             "clientType": {
-              "description": "The application client type. Possible values are none, dotnet, java, python, go, php, ruby, django, nodejs and springBoot. Defaults to none.",
+              "description": "The application client type. Possible values are dotnet, java, python, go, php, ruby, django, nodejs and springBoot.",
               "type": "string"
             },
             "name": {
@@ -368,7 +368,7 @@
               }
             },
             "clientType": {
-              "description": "The application client type. Possible values are none, dotnet, java, python, go, php, ruby, django, nodejs and springBoot. Defaults to none.",
+              "description": "The application client type. Possible values are dotnet, java, python, go, php, ruby, django, nodejs and springBoot.",
               "type": "string"
             },
             "name": {
@@ -673,7 +673,7 @@
               }
             },
             "clientType": {
-              "description": "The application client type. Possible values are none, dotnet, java, python, go, php, ruby, django, nodejs and springBoot. Defaults to none.",
+              "description": "The application client type. Possible values are dotnet, java, python, go, php, ruby, django, nodejs and springBoot.",
               "type": "string"
             },
             "id": {

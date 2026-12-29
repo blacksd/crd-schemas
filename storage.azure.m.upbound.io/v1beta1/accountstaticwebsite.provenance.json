@@ -1,0 +1,24 @@
+{
+  "schema": "accountstaticwebsite.json",
+  "crd": {
+    "group": "storage.azure.m.upbound.io",
+    "kind": "AccountStaticWebsite",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "cae269d12c0a7b923a7d2612501b38b56f610c3cf62a2d2eee58a429196d6147"
+  }
+}

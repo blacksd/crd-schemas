@@ -42,7 +42,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -235,7 +235,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "type": "object",
               "properties": {
                 "name": {
@@ -453,7 +453,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "type": "object",
               "properties": {
                 "publicIpCount": {
@@ -496,7 +496,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -689,7 +689,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "type": "object",
               "properties": {
                 "name": {
@@ -819,7 +819,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "type": "object",
               "properties": {
                 "publicIpCount": {
@@ -939,7 +939,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -968,7 +968,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "type": "object",
               "properties": {
                 "name": {
@@ -1022,7 +1022,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "type": "object",
               "properties": {
                 "privateIpAddress": {

@@ -69,7 +69,7 @@
               "type": "number"
             },
             "minimumTlsVersion": {
-              "description": "The minimum supported TLS version for this EventHub Namespace. Valid values are: 1.0, 1.1 and 1.2. Defaults to 1.2.",
+              "description": "The minimum supported TLS version for this EventHub Namespace. The only possible value is 1.2. Defaults to 1.2.",
               "type": "string"
             },
             "networkRulesets": {
@@ -361,7 +361,7 @@
               "type": "number"
             },
             "minimumTlsVersion": {
-              "description": "The minimum supported TLS version for this EventHub Namespace. Valid values are: 1.0, 1.1 and 1.2. Defaults to 1.2.",
+              "description": "The minimum supported TLS version for this EventHub Namespace. The only possible value is 1.2. Defaults to 1.2.",
               "type": "string"
             },
             "networkRulesets": {
@@ -646,7 +646,7 @@
               "type": "number"
             },
             "minimumTlsVersion": {
-              "description": "The minimum supported TLS version for this EventHub Namespace. Valid values are: 1.0, 1.1 and 1.2. Defaults to 1.2.",
+              "description": "The minimum supported TLS version for this EventHub Namespace. The only possible value is 1.2. Defaults to 1.2.",
               "type": "string"
             },
             "networkRulesets": {

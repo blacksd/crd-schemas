@@ -1,0 +1,24 @@
+{
+  "schema": "securityperimeteraccessrule.json",
+  "crd": {
+    "group": "network.azure.m.upbound.io",
+    "kind": "SecurityPerimeterAccessRule",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "88479fc97ce9c2b5be4921f3d94856c197987c30b0514b063dd1b6b08cbbf0ef"
+  }
+}

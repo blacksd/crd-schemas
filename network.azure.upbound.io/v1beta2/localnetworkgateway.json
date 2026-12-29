@@ -40,7 +40,8 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "x-kubernetes-list-type": "set"
             },
             "bgpSettings": {
               "description": "A bgp_settings block as defined below containing the Local Network Gateway's BGP speaker settings.",
@@ -171,7 +172,8 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "x-kubernetes-list-type": "set"
             },
             "bgpSettings": {
               "description": "A bgp_settings block as defined below containing the Local Network Gateway's BGP speaker settings.",
@@ -309,7 +311,8 @@
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "x-kubernetes-list-type": "set"
             },
             "bgpSettings": {
               "description": "A bgp_settings block as defined below containing the Local Network Gateway's BGP speaker settings.",

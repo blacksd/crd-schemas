@@ -446,6 +446,10 @@
               "description": "Log client IP address.",
               "type": "boolean"
             },
+            "metricsEnabled": {
+              "description": "Whether custom metrics emitted via the emit-metric policy are sent to Application Insights.",
+              "type": "boolean"
+            },
             "operationNameFormat": {
               "description": "The format of the Operation Name for Application Insights telemetries. Possible values are Name, and Url.",
               "type": "string"
@@ -884,6 +888,10 @@
               "description": "Log client IP address.",
               "type": "boolean"
             },
+            "metricsEnabled": {
+              "description": "Whether custom metrics emitted via the emit-metric policy are sent to Application Insights.",
+              "type": "boolean"
+            },
             "operationNameFormat": {
               "description": "The format of the Operation Name for Application Insights telemetries. Possible values are Name, and Url.",
               "type": "string"
@@ -1215,6 +1223,10 @@
             },
             "logClientIp": {
               "description": "Log client IP address.",
+              "type": "boolean"
+            },
+            "metricsEnabled": {
+              "description": "Whether custom metrics emitted via the emit-metric policy are sent to Application Insights.",
               "type": "boolean"
             },
             "operationNameFormat": {

@@ -131,7 +131,7 @@
               }
             },
             "sku": {
-              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard. Changing this forces a new resource to be created.",
+              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard.",
               "type": "string"
             },
             "skuTier": {
@@ -177,7 +177,7 @@
               "type": "number"
             },
             "sku": {
-              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard. Changing this forces a new resource to be created.",
+              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard.",
               "type": "string"
             },
             "skuTier": {
@@ -300,7 +300,7 @@
               "type": "string"
             },
             "sku": {
-              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard. Changing this forces a new resource to be created.",
+              "description": "The SKU of the Public IP Prefix. Possible values are Standard and StandardV2. Defaults to Standard.",
               "type": "string"
             },
             "skuTier": {

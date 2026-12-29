@@ -172,7 +172,7 @@
                   "type": "string"
                 },
                 "parseDependentRequestsEnabled": {
-                  "description": "Should the parsing of dependend requests be enabled? Defaults to true.",
+                  "description": "Should the parsing of dependent requests be enabled? Defaults to true.",
                   "type": "boolean"
                 },
                 "url": {
@@ -302,6 +302,10 @@
                 "expectedStatusCode": {
                   "description": "The expected status code of the response. Default is '200', '0' means 'response code \u003c 400'",
                   "type": "number"
+                },
+                "ignoreStatusCode": {
+                  "description": "Should status code of the response be ignored? Defaults to false.",
+                  "type": "boolean"
                 },
                 "sslCertRemainingLifetime": {
                   "description": "The number of days of SSL certificate validity remaining for the checked endpoint. If the certificate has a shorter remaining lifetime left, the test will fail. This number should be between 1 and 365.",
@@ -456,7 +460,7 @@
                   "type": "string"
                 },
                 "parseDependentRequestsEnabled": {
-                  "description": "Should the parsing of dependend requests be enabled? Defaults to true.",
+                  "description": "Should the parsing of dependent requests be enabled? Defaults to true.",
                   "type": "boolean"
                 },
                 "url": {
@@ -506,6 +510,10 @@
                 "expectedStatusCode": {
                   "description": "The expected status code of the response. Default is '200', '0' means 'response code \u003c 400'",
                   "type": "number"
+                },
+                "ignoreStatusCode": {
+                  "description": "Should status code of the response be ignored? Defaults to false.",
+                  "type": "boolean"
                 },
                 "sslCertRemainingLifetime": {
                   "description": "The number of days of SSL certificate validity remaining for the checked endpoint. If the certificate has a shorter remaining lifetime left, the test will fail. This number should be between 1 and 365.",
@@ -683,7 +691,7 @@
                   "type": "string"
                 },
                 "parseDependentRequestsEnabled": {
-                  "description": "Should the parsing of dependend requests be enabled? Defaults to true.",
+                  "description": "Should the parsing of dependent requests be enabled? Defaults to true.",
                   "type": "boolean"
                 },
                 "url": {
@@ -741,6 +749,10 @@
                 "expectedStatusCode": {
                   "description": "The expected status code of the response. Default is '200', '0' means 'response code \u003c 400'",
                   "type": "number"
+                },
+                "ignoreStatusCode": {
+                  "description": "Should status code of the response be ignored? Defaults to false.",
+                  "type": "boolean"
                 },
                 "sslCertRemainingLifetime": {
                   "description": "The number of days of SSL certificate validity remaining for the checked endpoint. If the certificate has a shorter remaining lifetime left, the test will fail. This number should be between 1 and 365.",

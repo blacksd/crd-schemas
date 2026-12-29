@@ -1,0 +1,24 @@
+{
+  "schema": "systemtopic.json",
+  "crd": {
+    "group": "eventgrid.azure.m.upbound.io",
+    "kind": "SystemTopic",
+    "apiVersion": "v1beta2"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "a7d679f25d45f36a9d488d03feea2901e78938c270d3b6f5d468703863573bb0"
+  }
+}

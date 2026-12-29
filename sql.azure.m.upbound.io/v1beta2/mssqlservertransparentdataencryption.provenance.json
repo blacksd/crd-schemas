@@ -1,0 +1,24 @@
+{
+  "schema": "mssqlservertransparentdataencryption.json",
+  "crd": {
+    "group": "sql.azure.m.upbound.io",
+    "kind": "MSSQLServerTransparentDataEncryption",
+    "apiVersion": "v1beta2"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "a09db8d0a65c10b4a8d18710ec191446cb4a5de7e8c8fb9f00745609f489c079"
+  }
+}

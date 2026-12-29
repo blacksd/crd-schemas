@@ -1,0 +1,24 @@
+{
+  "schema": "interactivequerycluster.json",
+  "crd": {
+    "group": "hdinsight.azure.upbound.io",
+    "kind": "InteractiveQueryCluster",
+    "apiVersion": "v1beta3"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "41d3713d6ae093395c9ca8567e6933e77432778ce24901a1e369e9d99c1f81dd"
+  }
+}

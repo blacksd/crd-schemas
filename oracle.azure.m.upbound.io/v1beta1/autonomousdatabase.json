@@ -128,6 +128,10 @@
                 }
               }
             },
+            "maintenancePatchLevel": {
+              "description": "The maintenance patch level for the Autonomous Database. Defaults to Regular. Possible values are Early and Regular.",
+              "type": "string"
+            },
             "mtlsConnectionRequired": {
               "description": "Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value false.",
               "type": "boolean"
@@ -434,6 +438,10 @@
                   "type": "string"
                 }
               }
+            },
+            "maintenancePatchLevel": {
+              "description": "The maintenance patch level for the Autonomous Database. Defaults to Regular. Possible values are Early and Regular.",
+              "type": "string"
             },
             "mtlsConnectionRequired": {
               "description": "Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value false.",
@@ -759,12 +767,20 @@
                 }
               }
             },
+            "maintenancePatchLevel": {
+              "description": "The maintenance patch level for the Autonomous Database. Defaults to Regular. Possible values are Early and Regular.",
+              "type": "string"
+            },
             "mtlsConnectionRequired": {
               "description": "Specifies if the Autonomous Database requires mTLS connections. Changing this forces a new Autonomous Database to be created. Default value false.",
               "type": "boolean"
             },
             "nationalCharacterSet": {
               "description": "The national character set for the autonomous database. Changing this forces a new Autonomous Database to be created. The default is AL16UTF16. Allowed values are: AL16UTF16 or UTF8.",
+              "type": "string"
+            },
+            "ocid": {
+              "description": "The OCID of the Autonomous Database.",
               "type": "string"
             },
             "resourceGroupName": {

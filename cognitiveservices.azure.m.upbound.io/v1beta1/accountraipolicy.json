@@ -119,7 +119,7 @@
               }
             },
             "contentFilter": {
-              "description": "A content_filter block as defined below.",
+              "description": "One or more content_filter blocks as defined below.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -170,7 +170,7 @@
               "type": "string"
             },
             "contentFilter": {
-              "description": "A content_filter block as defined below.",
+              "description": "One or more content_filter blocks as defined below.",
               "type": "array",
               "items": {
                 "type": "object",
@@ -294,7 +294,7 @@
               "type": "string"
             },
             "contentFilter": {
-              "description": "A content_filter block as defined below.",
+              "description": "One or more content_filter blocks as defined below.",
               "type": "array",
               "items": {
                 "type": "object",

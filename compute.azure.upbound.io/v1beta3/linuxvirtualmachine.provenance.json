@@ -1,0 +1,24 @@
+{
+  "schema": "linuxvirtualmachine.json",
+  "crd": {
+    "group": "compute.azure.upbound.io",
+    "kind": "LinuxVirtualMachine",
+    "apiVersion": "v1beta3"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "7f66653340f873d8faac3ae04b868a0bf4f10690a05ec38818962a58c9abac9d"
+  }
+}

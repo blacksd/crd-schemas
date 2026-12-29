@@ -67,7 +67,7 @@
               "type": "string"
             },
             "customerManagedKey": {
-              "description": "A customer_managed_key block as documented below.",
+              "description": "A customer_managed_key block as defined below.",
               "type": "object",
               "properties": {
                 "identityClientId": {
@@ -737,7 +737,7 @@
               "type": "string"
             },
             "customerManagedKey": {
-              "description": "A customer_managed_key block as documented below.",
+              "description": "A customer_managed_key block as defined below.",
               "type": "object",
               "properties": {
                 "identityClientId": {
@@ -1399,7 +1399,7 @@
               "type": "string"
             },
             "customerManagedKey": {
-              "description": "A customer_managed_key block as documented below.",
+              "description": "A customer_managed_key block as defined below.",
               "type": "object",
               "properties": {
                 "identityClientId": {

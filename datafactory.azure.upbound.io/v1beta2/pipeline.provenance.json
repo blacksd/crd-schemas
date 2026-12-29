@@ -1,0 +1,24 @@
+{
+  "schema": "pipeline.json",
+  "crd": {
+    "group": "datafactory.azure.upbound.io",
+    "kind": "Pipeline",
+    "apiVersion": "v1beta2"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "b501d8af4f4a814a287d04947b92bc449715f72fa322edd688e5066ba7ba9777"
+  }
+}

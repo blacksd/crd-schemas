@@ -1,0 +1,24 @@
+{
+  "schema": "managedhardwaresecuritymodulekeyrotationpolicy.json",
+  "crd": {
+    "group": "keyvault.azure.upbound.io",
+    "kind": "ManagedHardwareSecurityModuleKeyRotationPolicy",
+    "apiVersion": "v1beta1"
+  },
+  "source": {
+    "name": "provider-upjet-azure",
+    "type": "git+github",
+    "repo": "https://github.com/crossplane-contrib/provider-upjet-azure",
+    "path": "package/crds",
+    "version": "v3.0.0",
+    "license": "Apache-2.0",
+    "homepage": "https://marketplace.upbound.io/providers/upbound/provider-family-azure"
+  },
+  "extraction": {
+    "timestamp": "2026-12-29T13:56:18Z",
+    "toolVersion": "crd-schema-extractor v0.1.0"
+  },
+  "integrity": {
+    "sha256": "e4492a03ff3986784ec15a443c5a4991aa3113e9b73dea11681ec0e3017c3c7f"
+  }
+}
