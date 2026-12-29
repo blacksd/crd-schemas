@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "oci://public.ecr.aws/karpenter",
     "chart": "karpenter",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "license": "Apache-2.0",
     "homepage": "https://karpenter.sh"
   },
   "extraction": {
-    "timestamp": "2026-10-12T00:49:43Z",
+    "timestamp": "2026-12-29T06:41:52Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "00212c91dbe0bfe722b49d1afb070c22d617980a5081a73d288de233cb46016b"
+    "sha256": "6e5fe51756a3b0bf3da63bb588038a9fcbe734b8cbe93d1f418f1d8b2a28bcfe"
   }
 }
