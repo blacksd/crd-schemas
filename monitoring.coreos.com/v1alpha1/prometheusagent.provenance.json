@@ -10,15 +10,15 @@
     "type": "helm",
     "repo": "https://prometheus-community.github.io/helm-charts",
     "chart": "kube-prometheus-stack",
-    "version": "93.1.1",
+    "version": "96.13.1",
     "license": "Apache-2.0",
     "homepage": "https://prometheus-operator.dev"
   },
   "extraction": {
-    "timestamp": "2026-11-11T07:42:47Z",
+    "timestamp": "2026-12-30T05:11:04Z",
     "toolVersion": "crd-schema-extractor v0.1.0"
   },
   "integrity": {
-    "sha256": "2ff15c54bffe68c46805bbbc93afa6804ed511e7e4e7f29318890a18209117aa"
+    "sha256": "8f5f7fbf1d1d52142a95ac0aa2f29a0d9fb1d085430f646202ae178b591315c9"
   }
 }
