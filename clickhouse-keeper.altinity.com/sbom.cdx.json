@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "serialNumber": "urn:uuid:518bb079-91fa-4c5e-b2ac-3a92873eac5a",
-  "version": 10,
+  "version": 11,
   "metadata": {
-    "timestamp": "2026-12-26T03:45:52Z",
+    "timestamp": "2027-01-01T00:46:35Z",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
     {
       "type": "library",
       "name": "altinity-clickhouse-operator",
-      "version": "0.28.1",
+      "version": "0.28.2",
       "licenses": [
         {
           "license": {
